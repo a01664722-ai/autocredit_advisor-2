@@ -17,24 +17,22 @@ runOnSave = true
 [browser]
 gatherUsageStats = false
 
-# Tema claro y oscuro: la persona elige en el menú (por defecto sigue su sistema).
+# Único tema nativo personalizado: no depende del esquema del sistema.
+# Conserva los colores V3 en widgets, portales, sidebar y tabla nativa.
 [theme]
-baseRadius = "medium"
-
-[theme.light]
-primaryColor = "#0f8a4f"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f4f5f2"
-textColor = "#0b0b0b"
-
-[theme.light.sidebar]
-backgroundColor = "#f4f5f2"
-
-[theme.dark]
+base = "dark"
 primaryColor = "#3ddc84"
 backgroundColor = "#0f1110"
 secondaryBackgroundColor = "#1a1c1b"
 textColor = "#f0efec"
+borderColor = "#37443d"
+dataframeBorderColor = "#37443d"
+dataframeHeaderBackgroundColor = "#1a1c1b"
+dataframeHeaderTextColor = "#f0efec"
+baseRadius = "medium"
 
-[theme.dark.sidebar]
+[theme.sidebar]
 backgroundColor = "#161817"
+secondaryBackgroundColor = "#1a1c1b"
+textColor = "#f0efec"
+primaryColor = "#3ddc84"

@@ -27,7 +27,7 @@ from src.support_views import render_support_home, render_support_validation, RE
 from src.ops_monitor import begin_session, touch_session, end_session
 from src.accessibility_theme import (
     preference_controls, show_theme, visual_preferences, decision_label,
-    CVD_DARK, CVD_LIGHT, render_accessible_chart,
+    CVD_DARK, NORMAL_DARK, render_accessible_chart,
 )
 
 st.set_page_config(page_title='AutoCredit Advisor | Equipo 3', page_icon=':material/finance:', layout='wide')
@@ -531,25 +531,19 @@ if page == 'Bandeja':
     })
 
     def _color_fila(fila):
-        mode,cvd=visual_preferences()
+        _,cvd=visual_preferences()
         if cvd:
-            blue,gold,magenta=CVD_LIGHT if mode=="Claro" else CVD_DARK
+            blue,gold,magenta=CVD_DARK
             colores={
                 'Aceptar':(blue,'rgba(35,104,158,.12)'),
                 'Condicionar':(gold,'rgba(181,133,35,.14)'),
                 'Rechazar':(magenta,'rgba(178,78,132,.15)'),
             }
-        elif mode=="Claro":
-            colores={
-                'Aceptar':('#17613b','#eefaf2'),
-                'Condicionar':('#754a00','#fff6e4'),
-                'Rechazar':('#8b2537','#fff0f1'),
-            }
         else:
             colores={
-                'Aceptar':('#82eac0','rgba(24,137,94,.14)'),
-                'Condicionar':('#f4ce82','rgba(165,111,22,.14)'),
-                'Rechazar':('#fb9fa7','rgba(169,45,66,.15)'),
+                'Aceptar':(NORMAL_DARK[0],'rgba(24,137,94,.14)'),
+                'Condicionar':(NORMAL_DARK[1],'rgba(165,111,22,.14)'),
+                'Rechazar':(NORMAL_DARK[2],'rgba(169,45,66,.15)'),
             }
         # La columna visible agrega ✓/◇/✕; la decision real conserva
         # su valor original en vista/SQLite.
@@ -567,11 +561,16 @@ if page == 'Bandeja':
         )
         return resultado
 
-    st.markdown('''<div class="ac-p1-legend"><strong>Decisión rápida:</strong>
+    _, cvd_active = visual_preferences()
+    color_legend = (
+        "<strong>Rosa</strong> = rechazar, <strong>ámbar</strong> = condicionar, <strong>azul</strong> = aceptar."
+        if cvd_active else
+        "<strong>Rojo</strong> = rechazar, <strong>ámbar</strong> = condicionar, <strong>verde</strong> = aceptar."
+    )
+    st.markdown(f'''<div class="ac-p1-legend"><strong>Decisión rápida:</strong>
       elige una opción en la segunda columna. Si coincide con la recomendación se guarda
       sin abrir otra pantalla. Si difiere, se abrirá la ficha con confirmación, motivo
-      obligatorio y aviso a gerencia. <strong>Rojo</strong> = rechazar,
-      <strong>ámbar</strong> = condicionar, <strong>verde</strong> = aceptar.
+      obligatorio y aviso a gerencia. {color_legend}
       <strong>✓ Aceptar, ◇ Condicionar, ✕ Rechazar</strong> son señales independientes
       del color; la PD Logit es solo una referencia.</div>''', unsafe_allow_html=True)
 

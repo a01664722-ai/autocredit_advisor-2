@@ -12,34 +12,30 @@
 
 ## Cierre de presentación visual · 30 de noviembre
 
-**Criterio de fidelidad:** el modo **Oscuro** conserva los colores, gradientes y
-tarjetas neón auditados de la V3; **Claro** usa una hoja independiente. El
-problema detectado en la prueba visual era una discrepancia entre el selector de
-tema de la aplicación y la apariencia nativa de Streamlit: controles claros,
-rótulos oscuros sobre fondo oscuro y un encabezado de P1 parcialmente oculto.
+**Diseño final:** exclusivamente oscuro, fiel a la V3 auditada. Se eliminó el
+selector Claro/Oscuro/Sistema porque coexistía con el tema nativo de Streamlit
+y generaba controles blancos en el fondo oscuro. `.streamlit/config.toml`
+define ahora un único tema personalizado con `base = "dark"`, colores
+originales de V3 y configuración nativa para la tabla y la barra lateral.
+No se modifica ningún cálculo, dato, umbral, permiso ni gráfica.
 
-**Corrección de alcance mínimo:**
+**Accesibilidad:** el interruptor «Modo daltónico · símbolos y paleta» aparece
+en acceso y barra lateral. Mantiene el fondo oscuro y cambia la codificación
+de riesgo a azul/ámbar/rosa, conserva símbolos ✓/◇/✕ y añade patrones/trazos.
+La leyenda de la bandeja cambia con el modo seleccionado. El script
+`scripts/check_cvd_b3.py` verifica **las dos paletas oscuras realmente
+disponibles**, con visión habitual, protanopía y deuteranopía (18 pares).
+Aplica la transformación al primer plano y también al fondo. Los resultados
+previos de B3 sobre Claro son históricos; no describen el modo final de B4.
 
-- `src/accessibility_theme.py`: hoja **exclusiva de Oscuro** para los elementos
-  nativos (sidebar, botones, pestañas, radios, entradas, selects y menús
-  desplegables). No altera los estilos originales de tarjetas ni el modelo.
-- `app_v3.py`: amplía únicamente el margen de seguridad superior; elimina el
-  texto secundario `AutoCredit Advisor · Operación crediticia` manteniendo
-  su caja de espacio en blanco. Conserva el título `P1 · Bandeja de solicitudes`.
-- `tests/test_visual_modes_b4.py`: comprueba que Oscuro no hereda reglas
-  blancas de Claro, que las etiquetas mantienen contraste, que se conservan
-  señales no cromáticas para daltónicos, y que CI valida la rama main.
+**Encabezado P1:** se preserva el espacio superior, sin la leyenda redundante;
+el título y la disposición de las tarjetas se conservan.
 
-**Trazabilidad:** [PR de reparación B4](https://github.com/a01664722-ai/autocredit_advisor-2/pull/13).
-La revisión de `git diff` debe mostrar únicamente estos archivos de la
-entrega 4; no hay cambios en `prompts/B1.md`, `prompts/B2.md`,
-`prompts/B3.md`, `investigacion/`, `ideas/`, `avance/`, los modelos,
-las bases, ni las gráficas o las reglas crediticias.
-
-**Nota de verificación:** las pruebas automáticas validan el contrato CSS y los
-tokens CVD; una comprobación visual manual con Oscuro, Claro y Modo daltónico
-en Streamlit Cloud sigue siendo necesaria antes de afirmar conformidad visual
-del renderizado completo.
+**Pruebas:** `tests/test_visual_modes_b4.py` valida que el tema nativo es
+oscuro, que no hay selector Claro/Sistema y que el control daltónico funciona.
+`tests/test_accessibility_entrega4.py` conserva las pruebas de accesibilidad
+y navegación con la nueva preferencia única. La revisión visual de la
+aplicación publicada sigue siendo necesaria para confirmar el renderizado.
 
 ## Revisión de observaciones de la Evidencia 3
 
@@ -52,14 +48,14 @@ del renderizado completo.
 | Registro de prompts | `prompts/B1.md`, `prompts/B2.md`, `prompts/B3.md` | Conservado; se agrega nota del ajuste |
 | Contraste + simulación bajo protanopía y deuteranopía | `scripts/check_contrast_b3.py`, `scripts/check_cvd_b3.py`, `investigacion/B3.md`, `docs/evidencia-daltonismo.svg` | Contraste de tokens y simulación reproducibles |
 | Estado de riesgo independiente del color | Símbolos ✓/◇/✕, leyendas y etiquetas, patrones/trazos de gráficas | Código implementado; revisión visual final requerida |
-| Tema claro legible | `src/accessibility_theme.py`: fondos y tipografía explícitos, controles desde acceso y sidebar | Código y tests; revisión visual final requerida |
+| Tema oscuro legible y modo daltónico | `.streamlit/config.toml` y `src/accessibility_theme.py`: tema nativo único, sin selector Claro/Sistema | Código y tests; revisión visual final requerida |
 | Investigación 1 del curso Y estudio de user persona | La ficha distingue ambas referencias sin sustituirlas | **Pendiente: referencia bibliográfica exacta de Investigación 1 del curso** |
 | CI verifica commit de `main` | `.github/workflows/contraste-v3.yml`: checkout sin `ref` fijo a V3, incorpora tests V3 y daltonismo | Ver corrida de GitHub Actions sobre `main` |
 | B1/B2 sin borrar | No eliminar archivos `docs/entregable-{1,2}.md`, `prompts/B{1,2}.md`, contratos, `app.py` | Confirmar en diff del PR |
 
 ## Pasos de verificación funcional en la app
 
-Entrar como Adrián desde Pantalla 0; cambiar **Oscuro → Claro**, activar **Modo daltónico**, comprobar que ✓/◇/✕ acompañan Aceptar/Condicionar/Rechazar. Revisar Bandeja, Ficha y Mis indicadores, incluidos gráfico, leyendas, menú de Decisión rápida y estado vacío con filtros sin resultados. Cambiar a Sofía (verificar que no accede a Loan ID de Adrián), luego Mariana (Métricas del área y Analistas y KPI, metas y diagramas), y Soporte (gráficos y tarjetas). Confirmar que al volver al acceso permanecen preferencias pero se borra el perfil anterior.
+Entrar como Adrián desde Pantalla 0; verificar fondo oscuro nativo, activar **Modo daltónico**, comprobar que ✓/◇/✕ acompañan Aceptar/Condicionar/Rechazar. Revisar Bandeja, Ficha y Mis indicadores, incluidos gráfico, leyendas, menú de Decisión rápida y estado vacío con filtros sin resultados. Cambiar a Sofía (verificar que no accede a Loan ID de Adrián), luego Mariana (Métricas del área y Analistas y KPI, metas y diagramas), y Soporte (gráficos y tarjetas). Confirmar que al volver al acceso permanecen preferencias pero se borra el perfil anterior.
 
 **No declarar completada la inspección visual hasta realizarla en navegador.** Esta ficha de evidencia y los scripts son trazabilidad, no una captura de prueba de cada estado.
 
