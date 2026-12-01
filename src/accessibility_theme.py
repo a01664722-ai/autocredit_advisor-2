@@ -143,14 +143,150 @@ div[data-baseweb="popover"] [role="option"][aria-selected="true"]{
 """
 
 _DARK_CSS = r"""
-html,body,.stApp,[data-testid="stAppViewContainer"],
-[data-testid="stMain"],[data-testid="stHeader"]{
-    color-scheme:dark!important;background:#0f1110!important;color:#edf5ef!important}
-section[data-testid="stSidebar"],section[data-testid="stSidebar"]>div{
-    background:#161817!important;color:#edf5ef!important}
-[data-testid="stMetric"]{background:#161b18!important;color:#edf5ef!important}
-[data-testid="stApp"] button:focus-visible,[data-testid="stApp"] input:focus-visible{
-    outline:3px solid #74d5ff!important;outline-offset:2px!important}
+/* B4: restituir integramente el aspecto neón de V3. Los controles nativos de
+   Streamlit deben verse OSCUROS incluso si el navegador tiene tema claro.
+   No se alteran tamaños, gráficos, colores ni gradientes de tarjetas V3. */
+html, body, .stApp, [data-testid="stAppViewContainer"],
+[data-testid="stMain"], [data-testid="stHeader"] {
+    color-scheme:dark!important;
+    background-color:#0f1110!important;
+    color:#edf5ef!important;
+}
+section[data-testid="stSidebar"],
+section[data-testid="stSidebar"] > div,
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+    color-scheme:dark!important;
+    background-color:#161817!important;
+    color:#edf5ef!important;
+}
+/* Los textos no pueden heredar negros de la variante nativa clara. */
+[data-testid="stApp"] [data-testid="stWidgetLabel"] p,
+[data-testid="stApp"] [data-testid="stWidgetLabel"] label,
+[data-testid="stApp"] [data-testid="stCaptionContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] small,
+[data-testid="stSidebar"] [role="radiogroup"] label,
+[data-testid="stSidebar"] [role="radiogroup"] span,
+[data-testid="stApp"] [data-testid="stRadio"] label,
+[data-testid="stApp"] [data-testid="stRadio"] p,
+[data-testid="stApp"] [data-testid="stCheckbox"] label,
+[data-testid="stApp"] [data-testid="stToggle"] label {
+    color:#e3f0e7!important;
+}
+[data-testid="stMetric"] {
+    background:#161b18!important;
+    color:#edf5ef!important;
+    border-color:#37443d!important;
+}
+[data-testid="stMetricLabel"],
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"] {color:#eef8f1!important;}
+/* Selectores, entradas, botones, paginación y controles de la barra lateral. */
+[data-testid="stApp"] input[type="text"],
+[data-testid="stApp"] input[type="search"],
+[data-testid="stApp"] input[type="number"],
+[data-testid="stApp"] textarea,
+[data-testid="stApp"] [data-baseweb="input"],
+[data-testid="stApp"] [data-baseweb="base-input"],
+[data-testid="stApp"] [data-baseweb="select"] > div,
+[data-testid="stApp"] [data-baseweb="select"] input,
+[data-testid="stApp"] [data-baseweb="select"] [role="combobox"] {
+    background-color:#1b2720!important;
+    color:#f1faf4!important;
+    border-color:#526959!important;
+    caret-color:#74efae!important;
+    -webkit-text-fill-color:#f1faf4!important;
+}
+[data-testid="stApp"] input::placeholder,
+[data-testid="stApp"] textarea::placeholder {
+    color:#b9ccbf!important;
+    -webkit-text-fill-color:#b9ccbf!important;
+    opacity:1!important;
+}
+[data-testid="stApp"] [data-baseweb="select"] span,
+[data-testid="stApp"] [data-baseweb="select"] svg,
+[data-testid="stApp"] [data-baseweb="input"] svg {
+    color:#e9f7ed!important;
+    fill:currentColor!important;
+}
+[data-testid="stApp"] button,
+[data-testid="stSidebar"] button {
+    color:#e8f7ec!important;
+    background-color:#1c2720!important;
+    border-color:#4d6755!important;
+    -webkit-text-fill-color:#e8f7ec!important;
+}
+[data-testid="stApp"] button:hover:not(:disabled),
+[data-testid="stSidebar"] button:hover:not(:disabled) {
+    color:#b8ffd7!important;
+    background-color:#253e30!important;
+    border-color:#69e4a3!important;
+    -webkit-text-fill-color:#b8ffd7!important;
+}
+[data-testid="stApp"] button[kind="primary"],
+[data-testid="stSidebar"] button[kind="primary"] {
+    color:#071810!important;
+    background-color:#52dc9a!important;
+    border-color:#52dc9a!important;
+    -webkit-text-fill-color:#071810!important;
+}
+[data-testid="stApp"] button[aria-checked="true"],
+[data-testid="stApp"] button[aria-pressed="true"],
+[data-testid="stApp"] [role="radio"][aria-checked="true"],
+[data-testid="stSidebar"] button[aria-checked="true"],
+[data-testid="stSidebar"] button[aria-pressed="true"] {
+    color:#baffd7!important;
+    background-color:#1b3b2b!important;
+    border-color:#52dc9a!important;
+    -webkit-text-fill-color:#baffd7!important;
+    box-shadow:inset 0 0 0 1px rgba(82,220,154,.28)!important;
+}
+[data-testid="stApp"] button:disabled,
+[data-testid="stSidebar"] button:disabled {
+    color:#aabdb0!important;
+    background-color:#233028!important;
+    -webkit-text-fill-color:#aabdb0!important;
+    opacity:.78!important;
+}
+[data-testid="stApp"] [role="radiogroup"],
+[data-testid="stApp"] [data-testid="stSegmentedControl"] {
+    color-scheme:dark!important;
+    color:#e8f7ec!important;
+}
+[data-testid="stApp"] [data-testid="stSegmentedControl"] > div {
+    background-color:#161e19!important;
+    border-color:#4d6755!important;
+}
+/* Los menús BaseWeb viven en un portal fuera de .stApp. */
+div[data-baseweb="popover"] [role="listbox"],
+div[data-baseweb="popover"] [role="option"],
+div[data-baseweb="popover"] [data-baseweb="menu"],
+div[data-baseweb="popover"] [role="menu"],
+div[data-baseweb="popover"] [role="menuitem"] {
+    background:#1b2720!important;
+    color:#ecf8ef!important;
+    border-color:#526959!important;
+    -webkit-text-fill-color:#ecf8ef!important;
+}
+div[data-baseweb="popover"] [role="option"]:hover,
+div[data-baseweb="popover"] [role="option"][aria-selected="true"],
+div[data-baseweb="popover"] [role="menuitem"]:hover {
+    background:#244636!important;
+    color:#baffd7!important;
+    -webkit-text-fill-color:#baffd7!important;
+}
+[data-testid="stDataFrame"],
+[data-testid="stDataEditor"] {
+    border-color:#395443!important;
+}
+[data-testid="stApp"] button:focus-visible,
+[data-testid="stApp"] input:focus-visible,
+[data-testid="stSidebar"] button:focus-visible {
+    outline:3px solid #74d5ff!important;
+    outline-offset:2px!important;
+}
 """
 
 # Daltonismo: azul, amarillo y rosa se mantienen distinguibles por simbolos,
