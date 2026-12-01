@@ -27,10 +27,10 @@ La gerente **Mariana** puede editar la meta porcentual de prioridad (entre 0% y 
 
 | Pantalla | Fuente |
 |---|---|
-| P1 · Bandeja de Adrián y Sofía | `app_v3.py` llama `monthly_summary(decisiones,analyst_id,scored=M.scores)`. Las tarjetas primera y cuarta toman `store.targets()`. |
+| P1  Bandeja de Adrián y Sofía | `app_v3.py` llama `monthly_summary(decisiones,analyst_id,scored=M.scores)`. Las tarjetas primera y cuarta toman `store.targets()`. |
 | Mis indicadores de Adrián y Sofía | `src/kpi_views.py:render_analyst_month` llama el mismo `monthly_summary` y `store.targets()`. |
-| Gerencia · Analistas y KPI | `src/kpi_views.py:render_manager_month` obtiene el resumen mensual individual por analista y la misma tabla `targets`; allí se editan ambas metas. |
-| Gerencia · Métricas del área | `src/manager_overview.py:build_team_metrics` agrega conteos de ambos analistas y calcula prioridad como **suma de casos de riesgo alto / suma de decisiones**, nunca promediando porcentajes individuales sin ponderar. Productividad = suma de atendidas / suma de metas mensuales. |
+| Gerencia Analistas y KPI | `src/kpi_views.py:render_manager_month` obtiene el resumen mensual individual por analista y la misma tabla `targets`; allí se editan ambas metas. |
+| Gerencia  Métricas del área | `src/manager_overview.py:build_team_metrics` agrega conteos de ambos analistas y calcula prioridad como **suma de casos de riesgo alto / suma de decisiones**, nunca promediando porcentajes individuales sin ponderar. Productividad = suma de atendidas / suma de metas mensuales. |
 
 ## Verificación y rúbrica
 
