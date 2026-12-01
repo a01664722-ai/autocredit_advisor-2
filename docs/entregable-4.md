@@ -1,7 +1,7 @@
 https://a01664722-ai.github.io/autocredit_advisor-2/
 https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735432
 
-# Entregable 4 · Maintain · AutoCredit Advisor · Equipo 3
+# Entregable 4 | Maintain | AutoCredit Advisor | Equipo 3
 
 **Complemento extemporáneo del 1 de diciembre de 2026.** La primera línea es la URL prevista de Pages; requiere habilitación y publicación verificadas (sección 6). La segunda es la corrida verde histórica del 30 de noviembre, no una corrida de esta revisión. [Estado original evaluado](https://github.com/a01664722-ai/autocredit_advisor-2/tree/5f214ec2efb80192e636ff66ef0873351a09f118) (30/11, 20:31:29 CDMX). No se modifica la aplicación, el modelo, los datos ni las evidencias B1–B3. Se distingue evidencia existente al cierre de documentación preparada posteriormente.
 
