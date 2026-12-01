@@ -89,9 +89,37 @@ La [prueba Chromium en main](https://github.com/a01664722-ai/autocredit_advisor-
 | Contraste + simulación bajo protanopía y deuteranopía | `scripts/check_contrast_b3.py`, `scripts/check_cvd_b3.py`, `investigacion/B3.md`, `docs/evidencia-daltonismo.svg` | 18/18 combinaciones aprobadas; mínimo 8.51:1; tabla vigente en esta ficha |
 | Estado de riesgo independiente del color | Símbolos ✓/◇/✕, leyendas y etiquetas, patrones/trazos de gráficas | Código y pruebas aprobados; revisión visual de todos los perfiles en Cloud pendiente |
 | Tema oscuro legible y modo daltónico | `.streamlit/config.toml` y `src/accessibility_theme.py`: tema nativo único, sin selector Claro/Sistema | Prueba Chromium aprobada (acceso y Bandeja); revisión completa en Cloud pendiente |
-| Investigación 1 del curso Y estudio de user persona | La ficha distingue ambas referencias sin sustituirlas | **Pendiente: referencia bibliográfica exacta de Investigación 1 del curso** |
+| Jerarquía visual: investigación 1 del curso y estudio de user persona | Estudio académico de Miaskiewicz y Kozar (2011), guía de Gordon (2020) y documento del equipo, aplicados por pantalla en la sección siguiente | Fundamentación externa incorporada; equivalencia con Investigación 1 del curso pendiente de confirmar |
 | CI verifica commit de `main` | `.github/workflows/contraste-v3.yml`: checkout sin `ref` fijo a V3, incorpora tests V3 y daltonismo | Ver corrida de GitHub Actions sobre `main` |
 | B1/B2 sin borrar | No eliminar archivos `docs/entregable-{1,2}.md`, `prompts/B{1,2}.md`, contratos, `app.py` | Confirmar en diff del PR |
+
+## Justificación de la jerarquía visual · investigación complementaria B4
+
+La jerarquía se sustenta en tres fuentes diferenciadas: el estudio de personas del equipo, una investigación académica externa sobre diseño centrado en usuarios y una guía especializada sobre jerarquía visual. Las fuentes externas se incorporan en esta revisión de B4; no se atribuyen retrospectivamente al diseño original ni se presentan como la Investigación 1 asignada en el curso, cuya identidad no se pudo confirmar.
+
+**Fundamento académico.** Miaskiewicz y Kozar (2011), mediante un estudio Delphi con especialistas en diseño, identifican como beneficios de las personas la orientación hacia los objetivos de los usuarios, la priorización de requisitos y la reducción del diseño basado en las preferencias del propio diseñador. Esto permite justificar qué información recibe mayor prominencia según la decisión que cada perfil necesita tomar.
+
+**Fundamento visual.** Gordon (2020), de Nielsen Norman Group, explica cómo la escala relativa, la posición, el espacio y el contraste dirigen la atención hacia los elementos más importantes. En AutoCredit Advisor se aplica este principio mediante títulos, cifras prominentes, agrupación de tarjetas y disposición de información principal antes del detalle. Los estados también conservan etiquetas textuales y el modo daltónico añade símbolos y patrones: la importancia o identidad de una categoría no se comunica exclusivamente por su color.
+
+**Aplicación verificable al producto:**
+
+| Pantalla / perfil | Necesidad identificada | Jerarquía aplicada y justificación | Evidencia en código |
+|---|---|---|---|
+| Bandeja / analistas | Seleccionar qué solicitud atender; Adrián tiene como tarea crítica resolver una solicitud en menos de cinco minutos (estudio del equipo, pp. 5, 10, 15–16). | Primero indicadores de riesgo y avance; después filtros, conteo y tabla de solicitudes. Las cifras destacadas orientan la priorización y el detalle permite actuar. | `app_v3.py` |
+| Ficha / analistas | Decidir sobre una solicitud comparando la PD con la política crediticia (pp. 5, 9, 11, 15–16). | La PD, recomendación y nivel de riesgo se destacan antes de las comparaciones y gráficas explicativas. Las acciones permiten registrar la decisión. | `app_v3.py` |
+| Mis indicadores / analistas | Conocer el avance mensual y priorizar el trabajo operativo; extensión de B4 del perfil analista. | Tarjetas de metas y riesgo primero; evolución y desgloses después. Tamaño, posición, etiquetas y barras hacen visible el cumplimiento sin depender solo del color. | `src/kpi_views.py` |
+| Gerencia | Identificar segmentos relevantes y evaluar cambios de política (pp. 5, 12, 15, 17). | Panorama y cumplimiento del equipo antes del detalle analítico y simulación; se separa la decisión gerencial de la evaluación individual de expedientes. | `src/manager_overview.py`, `src/kpi_views.py`, `app_v3.py` |
+| Soporte / operación | Detectar incidencias y vigilar el modelo (pp. 5–6, 13, 15, 18). | Resumen de estados e indicadores antes de los detalles y gráficas de diagnóstico. La pantalla actual es una adaptación funcional del perfil de operación, no una afirmación de que todas las funciones previstas en octubre estén implementadas. | `src/support_views.py` |
+
+La tarea de cinco minutos constituye una meta de diseño del equipo, no un tiempo empírico de uso demostrado. Los perfiles son los del documento conceptual; Sofía, el seguimiento mensual y las vistas actuales son extensiones posteriores. Esta justificación explica las decisiones observables de la interfaz; no implica una prueba de usabilidad con participantes.
+
+**Referencias**
+
+- Miaskiewicz, T., & Kozar, K. A. (2011). Personas and user-centered design: How can personas benefit product design processes? *Design Studies, 32*(5), 417–430. https://doi.org/10.1016/j.destud.2011.03.003. [Registro académico de NOVA University Lisbon](https://novaresearch.unl.pt/en/publications/personas-and-user-centered-design-how-can-personas-benefit-produc/).
+- Gordon, K. (2020, 1 de marzo). *5 principles of visual design in UX*. Nielsen Norman Group. https://www.nngroup.com/articles/principles-visual-design/ (secciones Scale, Visual Hierarchy y Contrast).
+- Equipo 3. (2026). *Diseño del dashboard: AutoCredit Advisor* [Presentación del estudio de user personas, versión 2, 28 páginas]. Pp. 4–6, 9–13 y 15–18. [Síntesis del documento del equipo](../investigacion/1-user-persona.md).
+
+**Alcance respecto a la rúbrica:** queda fundamentada la jerarquía con bibliografía académica y especializada independiente, además del user persona del equipo. La equivalencia de estas fuentes con la Investigación 1 específica del curso queda sujeta a aceptación del profesor.
 
 ## Pasos de verificación funcional en la app
 
