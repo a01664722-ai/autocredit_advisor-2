@@ -37,5 +37,3 @@ La gerente **Mariana** puede editar la meta porcentual de prioridad (entre 0% y 
 `tests/test_risk_kpi_integration.py` incluye consistencia de las cuatro pantallas, agregación gerencial ponderada, casos con cero decisiones, independencia de `DEFAULT` y excepciones humanas, persistencia SQLite, validación de meta porcentual, edición de metas y avisos a ambos analistas. Las pruebas anteriores de modelo, permisos y el contraste WCAG B3 se mantienen.
 
 El panel de gerencia mantiene el arreglo previo por el cual la curva de productividad usa siempre la meta de `Decisiones mensuales`, aunque se seleccione un indicador informativo sin meta, para evitar el error de `goal=None`. Se conservan las leyendas con espacio suficiente bajo los gráficos.
-
-**Límite de prueba:** CI verifica cálculos, integración y criterios automatizables, pero no certifica que la app desplegada haya actualizado visualmente todos los perfiles. Streamlit Cloud debe apuntar a `app_v3.py` en la rama `v3-integracion-xgboost-12v` después del merge.
