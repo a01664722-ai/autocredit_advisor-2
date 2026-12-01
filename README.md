@@ -1,5 +1,7 @@
 https://autocreditadvisor-2-f2ww6wn7nnrysa43edznfp.streamlit.app/
 
+Documentación viva (URL prevista; activar Pages según ficha B4): https://a01664722-ai.github.io/autocredit_advisor-2/
+
 # AutoCredit Advisor · Equipo 3 · B1 a Entrega 4
 
 **Actualización del 26-nov-2026:** `main` ahora conserva la **app original B1/B2 (`app.py`)** y agrega **V3 (`app_v3.py`)** como punto de entrada de la presentación. El tema Claro/Oscuro y el Modo daltónico se seleccionan desde el acceso y lateral. [Ficha B3](docs/entregable-3.md) · [evidencia numérica y visual](investigacion/B3.md) · [auditoría de Entrega 4](docs/entregable-4.md). Las pruebas de main corren sobre el commit de main, sin checkout fijo a otra rama.
@@ -79,3 +81,8 @@ En la V3 final el primer indicador es **Atención prioritaria de riesgo alto / m
 
 **Versión presentada:** la aplicación XGBoost de 12 variables corresponde al código en [`app_v3.py` de la rama V3](https://github.com/a01664722-ai/autocredit_advisor-2/blob/v3-integracion-xgboost-12v/app_v3.py), con [pruebas de contraste WCAG](https://github.com/a01664722-ai/autocredit_advisor-2/blob/v3-integracion-xgboost-12v/scripts/check_contrast_b3.py) y [workflow que las ejecuta](https://github.com/a01664722-ai/autocredit_advisor-2/blob/v3-integracion-xgboost-12v/.github/workflows/check_dashboard.yml). `app.py` en `main` conserva la estructura anterior de B1–B2. La versión desplegada se debe confirmar desde la configuración de Streamlit Cloud.
 
+
+
+## Complemento B4 · 1 de diciembre de 2026
+
+[Seis secciones y matriz de evaluación](docs/entregable-4.md) · [registro B4](prompts/B4.md) · [métricas](investigacion/metricas.md). Se preserva el estado de cierre histórico y no se afirma publicación de Pages hasta comprobarla.

@@ -1,139 +1,133 @@
-# Entrega 4  Equipo 3| auditoria de entregables
+https://a01664722-ai.github.io/autocredit_advisor-2/
+https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735432
 
+# Entregable 4 · Maintain · AutoCredit Advisor · Equipo 3
 
-## Preservación obligatoria de B1 y B2
+**Complemento extemporáneo del 1 de diciembre de 2026.** La primera línea es la URL prevista de Pages; requiere habilitación y publicación verificadas (sección 6). La segunda es la corrida verde histórica del 30 de noviembre, no una corrida de esta revisión. [Estado original evaluado](https://github.com/a01664722-ai/autocredit_advisor-2/tree/5f214ec2efb80192e636ff66ef0873351a09f118) (30/11, 20:31:29 CDMX). No se modifica la aplicación, el modelo, los datos ni las evidencias B1–B3. Se distingue evidencia existente al cierre de documentación preparada posteriormente.
 
-**No se borran ni se reemplazan** los contratos, prompts y evidencias de B1/B2:
+## 1. Métricas de producto contra la línea base y la meta
 
-- B1: [contrato del prompt](../contrato-prompt.md), [registro original](../prompts/B1.md), [evidencia](entregable-1.md).
-- B2: [contrato de datos](../contrato-datos.md), [registro original](../prompts/B2.md), [evidencia](entregable-2.md), [investigación Anthropic](../investigacion/claude.md).
-- La versión antigua `app.py` y las vistas originales se preservan para trazabilidad. La interfaz final de presentación es `app_v3.py`; se debe validar su despliegue en Streamlit Cloud.
+**Decisión:** el analista evalúa una solicitud, contrasta PD y política, y registra aceptar, condicionar o rechazar con justificación si discrepa. La tarea termina al confirmar el registro, no al mostrar una predicción.
 
-## Cierre de presentación visual · 30 de noviembre
+| Indicador | Línea base B1 | Meta B1 | Resultado y ventana | Implicación |
+|---|---|---|---|---|
+| Tiempo por solicitud | 14 min por caso sobre 20 casos: propuesta, no medición acreditada | ≤ 5 min | Sin observación cronometrada verificable al 30/11 | No se puede afirmar ahorro ni cumplimiento de la meta |
+| Decisiones registradas | No disponible | Meta mensual configurable | Indicador implementado y verificado por pruebas, no sustituye tiempo | Permite seguimiento de productividad |
+| Priorización del riesgo alto | No disponible | 60% inicial editable | Indicador implementado; numerador y denominador definidos en la ficha de KPI | Evalúa priorización, no default ni pérdidas evitadas |
 
-**Diseño final:** exclusivamente oscuro, fiel a la V3 auditada. Se eliminó el
-selector Claro/Oscuro/Sistema porque coexistía con el tema nativo de Streamlit
-y generaba controles blancos en el fondo oscuro. `.streamlit/config.toml`
-define ahora un único tema personalizado con `base = "dark"`, colores
-originales de V3 y configuración nativa para la tabla y la barra lateral.
-No se modifica ningún cálculo, dato, umbral, permiso ni pregunta de negocio de las gráficas; solo su presentación.
+Fuentes: [B1](entregable-1.md), [KPI de riesgo](kpis-riesgo-integracion.md), [pruebas](../tests/test_risk_kpi_integration.py). La línea base sugerida equivale a una reducción objetivo de 9 minutos (64.29%) **solo como objetivo hipotético**, no resultado. No se extrapolan tiempos de CI a la productividad humana.
 
-**Accesibilidad:** el interruptor «Modo daltónico símbolos y paleta» aparece
-en acceso y barra lateral. Mantiene el fondo oscuro y cambia la codificación
-de riesgo a azul/ámbar/rosa y añade símbolos ✓/◇/✕ y patrones/trazos solo al activarse. En normal las etiquetas permanecen sin símbolos. La paleta semántica se aplica a KPIs, progreso, riesgo y estados en Bandeja, Ficha, Mis indicadores, Gerencia y Soporte; las gráficas conservan la identidad de analistas.
-La leyenda de la bandeja cambia con el modo seleccionado. El script
-`scripts/check_cvd_b3.py` verifica **las dos paletas oscuras realmente
-disponibles**, con visión habitual, protanopía y deuteranopía (18 pares).
-Aplica la transformación al primer plano y también al fondo. Los resultados
-previos de B3 sobre Claro son históricos; no describen el modo final de B4.
+**Medición necesaria para cerrar:** [protocolo y hoja de registro](medicion-producto.md). Una persona puede completar una observación real según la rúbrica; para comparación válida debe medir también el procedimiento anterior sobre casos comparables. Registrar fechas reales, sin retrodatación.
 
-**Encabezado P1:** se preserva el espacio superior, sin la leyenda redundante;
-el título y la disposición de las tarjetas se conservan.
+## 2. Cuatro métricas del pipeline
 
-**Pruebas:** `tests/test_visual_modes_b4.py` valida que el tema nativo es
-oscuro, que no hay selector Claro/Sistema y que el control daltónico funciona.
-`tests/test_accessibility_entrega4.py` conserva las pruebas de accesibilidad
-y navegación con la nueva preferencia única. La prueba Chromium se documenta abajo; la revisión visual de todos los perfiles de la aplicación publicada sigue siendo necesaria.
+Ventana fija: 15/11/2026 00:00 a 30/11/2026 23:59:59 CDMX (16 días). Rama main; corridas iniciadas y terminadas dentro de la ventana; todos los workflows, última conclusión disponible. Fuente: [Actions](https://github.com/a01664722-ai/autocredit_advisor-2/actions), [exportación histórica de 91 corridas](pipeline-historico.csv). 87 éxitos, 2 fallos, 2 action_required. Se reportan aproximaciones operativas de CI, no despliegues efectivos de Streamlit: ningún workflow de esa fecha registra el instante en que Cloud publica el cambio.
 
-## Ficha de verificación de paleta inclusiva · resultado final B4
- 
-**Versión auditada:** [`cbecb409` en main](https://github.com/a01664722-ai/autocredit_advisor-2/commit/cbecb409b49480a9a601a0973003fc35a7e200f6).  
-**Evidencia reproducible:** [GitHub Actions, ejecución 46553629917](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46553629917), paso «Simular protanopia y deuteranopia».
-
-### Método y criterio de aceptación
-
-Se evaluaron los tres estados de decisión (Aceptar, Condicionar y Rechazar) de cada una de las dos paletas oscuras vigentes, sobre el fondo de referencia `#0F1110`. Se aplicaron las matrices de Machado, Oliveira y Fernandes (2009) a RGB linealizado, con severidad 1.0 para protanopía y deuteranopía, tanto al color del texto como al fondo. Después se calculó la relación de luminancia relativa `(L_mayor + 0.05) / (L_menor + 0.05)`. Se adoptó el umbral de **4.5:1** para texto de tamaño normal, de acuerdo con WCAG 2.2, criterio 1.4.3; su aplicación a las simulaciones constituye una comprobación adicional del equipo, no una certificación WCAG por sí sola.
-
-**Resultados numéricos de las paletas vigentes** (relaciones de contraste; valores extraídos del log de la ejecución, sin redondeo adicional):
-
-| Paleta | Estado / etiqueta visible | Color original | Visión habitual | Protanopía | Deuteranopía | Resultado |
-|---|---|---|---:|---:|---:|---|
-| Oscuro original | Aceptar | `#82eac0` | 13.07:1 | 13.90:1 | 12.45:1 | Cumple |
-| Oscuro original | Condicionar | `#f4ce82` | 12.63:1 | 11.87:1 | 13.13:1 | Cumple |
-| Oscuro original | Rechazar | `#fb9fa7` | 9.58:1 | 8.51:1 | 10.31:1 | Cumple |
-| Oscuro daltónico | ✓ Aceptar | `#74D5FF` | 11.47:1 | 12.49:1 | 10.83:1 | Cumple |
-| Oscuro daltónico | ◇ Condicionar | `#FFD166` | 13.14:1 | 12.21:1 | 13.77:1 | Cumple |
-| Oscuro daltónico | ✕ Rechazar | `#F7A3CF` | 10.01:1 | 9.12:1 | 10.66:1 | Cumple |
-
-**Resultado:** 18 de 18 combinaciones evaluadas superaron 4.5:1. El mínimo observado fue **8.51:1**, correspondiente a Rechazar en la paleta oscura original bajo protanopía. En la paleta daltónica, el mínimo fue **9.12:1**, también en Rechazar bajo protanopía. El verificador complementario informó 74 estilos de texto con contraste ≥ 4.5:1 y 24 colores de series con contraste ≥ 3:1, dentro del alcance de los tokens analizados.
-
-### Identificación independiente del color (WCAG 2.2, criterio 1.4.1)
-
-| Estado | Modo normal | Modo daltónico | Señal adicional en modo daltónico |
-|---|---|---|---|
-| Aceptar / riesgo bajo | Verde neón + texto | Azul `#74D5FF` + ✓ + texto | Borde continuo; patrón liso en barras |
-| Condicionar / riesgo medio | Ámbar + texto | Ámbar `#FFD166` + ◇ + texto | Borde doble; patrón diagonal |
-| Rechazar / riesgo alto | Rojo rosado + texto | Rosa `#F7A3CF` + ✕ + texto | Borde discontinuo; patrón cruzado |
-
-Las palabras identifican cada categoría aun cuando el color no pueda distinguirse. Los símbolos y patrones son redundancias adicionales, visibles al activar el modo daltónico. La codificación se aplica a las tarjetas de Bandeja, Ficha, Mis indicadores, Gerencia y Soporte, incluidas barras de progreso y gráficas correspondientes, sin modificar los datos, reglas ni decisiones. El modo normal conserva la identidad neón auditada. El contraste mide legibilidad frente al fondo, no distancia perceptual entre categorías; por ello se mantienen las etiquetas y señales no cromáticas.
-
-### Evidencia de navegador y regresión
-
-La [prueba Chromium en main](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46553629893) y la [prueba Chromium en V3](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46553635997) finalizaron correctamente. Con el esquema del sistema configurado en claro, se comprobó fondo oscuro en acceso, selector de perfil, barra lateral, buscador, filtro y botón Restablecer, así como activación del modo daltónico y presencia/ausencia de símbolos en la leyenda. La tabla nativa presentó **95.5% de píxeles oscuros en modo normal** y **95.4% en modo daltónico** en la ejecución de main. Son mediciones de la captura de la tabla, no un indicador general de accesibilidad. Las capturas se conservan en los artefactos del workflow.
-
-**Alcance:** los resultados corresponden a tokens de color y pruebas automatizadas de código y navegador; no sustituyen la inspección visual de todos los perfiles en Streamlit Cloud ni pruebas de percepción con personas. Los resultados anteriores de la ficha B3 (tema claro) permanecen como evidencia histórica, pero esta sección es la referencia vigente para la evaluación final B4.
-
-**Reproducción:** `python -m scripts.check_cvd_b3`; `python scripts/check_contrast_b3.py`; `python -m pytest -q`; prueba de navegador mediante `.github/workflows/browser-theme-b4.yml`. Los workflows `contraste-v3.yml` y `check_dashboard.yml` evalúan el commit correspondiente a la rama que dispara la ejecución, sin checkout fijo a V3.
-
-**Referencias metodológicas:** Machado, G. M., Oliveira, M. M., & Fernandes, L. A. F. (2009). A physiologically-based model for simulation of color vision deficiency. *IEEE Transactions on Visualization and Computer Graphics, 15*(6), 1291–1298. https://doi.org/10.1109/TVCG.2009.113. W3C (2023), *Web Content Accessibility Guidelines (WCAG) 2.2*, criterios [1.4.1 Uso del color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) y [1.4.3 Contraste mínimo](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
-
-## Revisión de observaciones de la Evidencia 3
-
-| Requisito | Implementación / evidencia | Estado verificable |
+| Métrica solicitada | Resultado observado | Implicación y límite |
 |---|---|---|
-| 24 gráficas con pregunta | `docs/entregable-3.md`, secciones 1 y 4; `tests/test_b3_rubric.py` | Conservado y probado |
-| Estado vacío y `st.stop()` | Bandeja y Ficha de `app_v3.py` | Conservado y probado |
-| Dos controles activos y conteo visible | Estado / Recomendación, contador en P1 | Conservado y probado |
-| Aislamiento de Adrián/Sofía | Filtro `ANALISTA_ID`, autorización de registro, `tests/test_analyst_isolation.py` | Conservado y probado |
-| Registro de prompts | `prompts/B1.md`, `prompts/B2.md`, `prompts/B3.md` | Conservado sin cambios; esta ficha registra el ajuste |
-| Contraste + simulación bajo protanopía y deuteranopía | `scripts/check_contrast_b3.py`, `scripts/check_cvd_b3.py`, `investigacion/B3.md`, `docs/evidencia-daltonismo.svg` | 18/18 combinaciones aprobadas; mínimo 8.51:1; tabla vigente en esta ficha |
-| Estado de riesgo independiente del color | Símbolos ✓/◇/✕, leyendas y etiquetas, patrones/trazos de gráficas | Código y pruebas aprobados; revisión visual de todos los perfiles en Cloud pendiente |
-| Tema oscuro legible y modo daltónico | `.streamlit/config.toml` y `src/accessibility_theme.py`: tema nativo único, sin selector Claro/Sistema | Prueba Chromium aprobada (acceso y Bandeja); revisión completa en Cloud pendiente |
-| Jerarquía visual: investigación 1 del curso y estudio de user persona | Estudio académico de Miaskiewicz y Kozar (2011), guía de Gordon (2020) y documento del equipo, aplicados por pantalla en la sección siguiente | Fundamentación externa incorporada; equivalencia con Investigación 1 del curso pendiente de confirmar |
-| CI verifica commit de `main` | `.github/workflows/contraste-v3.yml`: checkout sin `ref` fijo a V3, incorpora tests V3 y daltonismo | Ver corrida de GitHub Actions sobre `main` |
-| B1/B2 sin borrar | No eliminar archivos `docs/entregable-{1,2}.md`, `prompts/B{1,2}.md`, contratos, `app.py` | Confirmar en diff del PR |
+| Frecuencia de despliegue (proxy CI) | 87 corridas verdes/16 días = 5.44/día; 49 commits push distintos con al menos una verde = 3.06/día | Actividad sostenida; varias pruebas pueden corresponder al mismo cambio. No acredita 87 publicaciones |
+| Tiempo commit a despliegue (proxy CI) | Media 62.53 s, n=87, rango 38–89 s; timestamp del commit a updated_at de corrida verde | Retroalimentación rápida; no mide disponibilidad en Cloud |
+| Tasa de fallo del cambio (proxy CI) | 2/91 = 2.20%; entre concluidas éxito/fallo 2/89 = 2.25% | Detecta fallos de validación; no tasa de incidentes de producción; 2 action_required separados |
+| Tiempo de restauración (proxy CI) | Media 256 s = 4 min 16 s; dos incidentes, 60 y 452 s | Tiempo entre fin de roja y fin de siguiente verde del mismo workflow, no recuperación de servicio |
 
-## Justificación de la jerarquía visual · investigación complementaria B4
+| Roja | Verde posterior | Intervalo |
+|---|---|---|
+| [45742168741](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/45742168741) | [45742247891](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/45742247891) | 60 s |
+| [46552578279](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46552578279) | [46553629893](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46553629893) | 452 s |
 
-La jerarquía se sustenta en tres fuentes diferenciadas: el estudio de personas del equipo, una investigación académica externa sobre diseño centrado en usuarios y una guía especializada sobre jerarquía visual. Las fuentes externas se incorporan en esta revisión de B4; no se atribuyen retrospectivamente al diseño original ni se presentan como la Investigación 1 asignada en el curso, cuya identidad no se pudo confirmar.
+[Investigación 4 y definiciones](../investigacion/metricas.md). [Script reproducible](../scripts/resumen_pipeline_b4.py). Las corridas del 1 de diciembre UTC hasta 05:59:59 corresponden al 30 de noviembre CDMX. No se incluyen cambios posteriores a la fecha de cierre.
 
-**Fundamento académico.** Miaskiewicz y Kozar (2011), mediante un estudio Delphi con especialistas en diseño, identifican como beneficios de las personas la orientación hacia los objetivos de los usuarios, la priorización de requisitos y la reducción del diseño basado en las preferencias del propio diseñador. Esto permite justificar qué información recibe mayor prominencia según la decisión que cada perfil necesita tomar.
+## 3. Design thinking: del mockup al producto
 
-**Fundamento visual.** Gordon (2020), de Nielsen Norman Group, explica cómo la escala relativa, la posición, el espacio y el contraste dirigen la atención hacia los elementos más importantes. En AutoCredit Advisor se aplica este principio mediante títulos, cifras prominentes, agrupación de tarjetas y disposición de información principal antes del detalle. Los estados también conservan etiquetas textuales y el modo daltónico añade símbolos y patrones: la importancia o identidad de una categoría no se comunica exclusivamente por su color.
+Fuente contemporánea recuperada: [síntesis del documento de octubre](../investigacion/1-user-persona.md), pp. 4–5 y 15–17 de User Persona Riesgo Crediticio v2; el PDF original se entregó por separado y no está adjunto aquí. La siguiente reconstrucción se redacta hoy a partir de documentos y commits anteriores, no constituye una bitácora fechada en octubre.
 
-**Aplicación verificable al producto:**
+| Etapa / evidencia | Antes → después | Motivo y artefacto |
+|---|---|---|
+| Empatizar / definir, octubre, pp. 4–5 | Analista sin PD y gerencia sin segmentación → ficha de riesgo y simulador de política | Reducir incertidumbre, separar recomendación de decisión humana; [contrato](../contrato-prompt.md), [B1](entregable-1.md) |
+| Idear / prototipar, octubre, pp. 15–17 | Recorrido de Adrián y Mariana, operación Luis → dos analistas con carteras separadas, gerente y especialista de soporte | Diferenciar tareas y datos; [investigación](../investigacion/1-user-persona.md), [acceso](../src/profile_state.py) |
+| Probar / iterar, exposición 21/10 y evidencia B1 | Error de ingreso como única bifurcación → recuperación por folio/dato inválido y protección del expediente | Retroalimentación docente O-1/O-2; [B1](entregable-1.md), [estado histórico](https://github.com/a01664722-ai/autocredit_advisor-2/commit/6f3a4b12736e66e1bd99a5d1c02930dee50e642d) |
+| Iterar, 25/11 CDMX | Productividad como énfasis → tres KPI de riesgo y uno de productividad, metas editables y coherencia entre perfiles | Priorizar riesgo; [KPI](kpis-riesgo-integracion.md), [commit](https://github.com/a01664722-ai/autocredit_advisor-2/commit/659eb95f7f66751babff7722285e2e9e1c3bf984) |
+| Probar y mantener, 26/11 CDMX | CI sobre rama fija → checkout del commit main | Evitar regresiones no evaluadas; [commit](https://github.com/a01664722-ai/autocredit_advisor-2/commit/bb15187fc5e5ece778831dfdd8f3ba492f834149) |
+| Iterar, 30/11 CDMX | Tema mixto con controles claros → oscuro único y modo daltónico optativo, con etiquetas siempre | Conservar legibilidad e identidad; [commit](https://github.com/a01664722-ai/autocredit_advisor-2/commit/cbecb409b49480a9a601a0973003fc35a7e200f6), [verificación de contraste](evidencia-daltonismo.svg) |
 
-| Pantalla / perfil | Necesidad identificada | Jerarquía aplicada y justificación | Evidencia en código |
-|---|---|---|---|
-| Bandeja / analistas | Seleccionar qué solicitud atender; Adrián tiene como tarea crítica resolver una solicitud en menos de cinco minutos (estudio del equipo, pp. 5, 10, 15–16). | Primero indicadores de riesgo y avance; después filtros, conteo y tabla de solicitudes. Las cifras destacadas orientan la priorización y el detalle permite actuar. | `app_v3.py` |
-| Ficha / analistas | Decidir sobre una solicitud comparando la PD con la política crediticia (pp. 5, 9, 11, 15–16). | La PD, recomendación y nivel de riesgo se destacan antes de las comparaciones y gráficas explicativas. Las acciones permiten registrar la decisión. | `app_v3.py` |
-| Mis indicadores / analistas | Conocer el avance mensual y priorizar el trabajo operativo; extensión de B4 del perfil analista. | Tarjetas de metas y riesgo primero; evolución y desgloses después. Tamaño, posición, etiquetas y barras hacen visible el cumplimiento sin depender solo del color. | `src/kpi_views.py` |
-| Gerencia | Identificar segmentos relevantes y evaluar cambios de política (pp. 5, 12, 15, 17). | Panorama y cumplimiento del equipo antes del detalle analítico y simulación; se separa la decisión gerencial de la evaluación individual de expedientes. | `src/manager_overview.py`, `src/kpi_views.py`, `app_v3.py` |
-| Soporte / operación | Detectar incidencias y vigilar el modelo (pp. 5–6, 13, 15, 18). | Resumen de estados e indicadores antes de los detalles y gráficas de diagnóstico. La pantalla actual es una adaptación funcional del perfil de operación, no una afirmación de que todas las funciones previstas en octubre estén implementadas. | `src/support_views.py` |
+No se atribuyen pruebas con usuarios, alternativas descartadas o mediciones no conservadas. La prueba del navegador documenta acceso y bandeja, no todas las interacciones.
 
-La tarea de cinco minutos constituye una meta de diseño del equipo, no un tiempo empírico de uso demostrado. Los perfiles son los del documento conceptual; Sofía, el seguimiento mensual y las vistas actuales son extensiones posteriores. Esta justificación explica las decisiones observables de la interfaz; no implica una prueba de usabilidad con participantes.
+## 4. Análisis del registro de prompts por etapa del SDLC
 
-**Referencias**
+Unidad: entradas principales documentadas (no mensajes individuales). B1: 3; B2: 3; B3: 4; total histórico: 10. Se asigna una etapa dominante por entrada, aunque abarque varias; la clasificación es retrospectiva. B4 incorpora extractos recuperados y la solicitud real de corrección del 1/12, separadas por fecha.
 
-- Miaskiewicz, T., & Kozar, K. A. (2011). Personas and user-centered design: How can personas benefit product design processes? *Design Studies, 32*(5), 417–430. https://doi.org/10.1016/j.destud.2011.03.003. [Registro académico de NOVA University Lisbon](https://novaresearch.unl.pt/en/publications/personas-and-user-centered-design-how-can-personas-benefit-produc/).
-- Gordon, K. (2020, 1 de marzo). *5 principles of visual design in UX*. Nielsen Norman Group. https://www.nngroup.com/articles/principles-visual-design/ (secciones Scale, Visual Hierarchy y Contrast).
-- Equipo 3. (2026). *Diseño del dashboard: AutoCredit Advisor* [Presentación del estudio de user personas, versión 2, 28 páginas]. Pp. 4–6, 9–13 y 15–18. [Síntesis del documento del equipo](../investigacion/1-user-persona.md).
+| Etapa dominante | Entradas históricas | Conteo | Delegado / reservado |
+|---|---|---:|---|
+| Planeación | B2 15/11 | 1 | Organización de archivos; equipo define alcance |
+| Diseño | B1 P-002 | 1 | Estructuración de propuesta; equipo decide personas y tareas |
+| Implementación | B1 P-001/P-003; B2 12/11; B3 P-003 | 4 | Código, KPI y estilo; equipo define política, metas y revisión |
+| Pruebas | B2 11/11; B3 P-002 | 2 | Generación de pruebas; equipo decide criterios y verifica evidencia |
+| Documentación | B3 P-001 | 1 | Organización de ficha; equipo conserva fuentes y límites |
+| Revisión / mantenimiento | B3 P-004 | 1 | Corrección de accesibilidad y CI; equipo autoriza preservación |
+| Total | B1–B3 | 10 | 100% del universo documental histórico |
 
-**Alcance respecto a la rúbrica:** queda fundamentada la jerarquía con bibliografía académica y especializada independiente, además del user persona del equipo. La equivalencia de estas fuentes con la Investigación 1 específica del curso queda sujeta a aceptación del profesor.
+El 40% corresponde a implementación y 20% a pruebas; no es proporción de horas ni de todos los prompts enviados. La revisión de B4 evidencia la necesidad de comparar la rúbrica completa antes de aceptar cambios. No se delega la aprobación crediticia, la medición humana, la autoría individual ni la aceptación académica.
 
-## Pasos de verificación funcional en la app
+Fuentes: [B1](../prompts/B1.md), [B2](../prompts/B2.md), [B3](../prompts/B3.md), [B4 recuperado y complemento](../prompts/B4.md).
 
-Entrar como Adrián desde Pantalla 0; verificar fondo oscuro nativo, activar **Modo daltónico**, comprobar que ✓/◇/✕ acompañan Aceptar/Condicionar/Rechazar. Revisar Bandeja, Ficha y Mis indicadores, incluidos gráfico, leyendas, menú de Decisión rápida y estado vacío con filtros sin resultados. Cambiar a Sofía (verificar que no accede a Loan ID de Adrián), luego Mariana (Métricas del área y Analistas y KPI, metas y diagramas), y Soporte (gráficos y tarjetas). Confirmar que al volver al acceso permanecen preferencias pero se borra el perfil anterior. (COMPROBADO)
+## 5. Guía para calificar los cuatro entregables
 
-**Inspección automatizada de acceso y Bandeja aprobada en Chromium.** Queda pendiente confirmar visualmente todos los perfiles en Streamlit Cloud; la evidencia automatizada no equivale a una auditoría completa de todas las pantallas.
+Corte histórico: [commit](https://github.com/a01664722-ai/autocredit_advisor-2/commit/5f214ec2efb80192e636ff66ef0873351a09f118). Cuatro corridas verdes de ese mismo SHA: [contrato](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735326), [interfaz](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735339), [WCAG/CVD](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735432), [Chromium](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735253). Las cuatro concluyeron el 30/11 CDMX. No se equipara CI local con verificación de la URL de producción.
 
-## Criterios técnicos y métodos
+### B1 (25 puntos)
 
-`python -m compileall -q app.py app_v2.py app_v3.py src vistas scripts`  
-`python scripts/check_contrast_b3.py`  
-`python -m scripts.check_cvd_b3`  
-`python -m pytest -q`
+| Criterio | Evidencia | Estado |
+|---|---|---|
+| URL y base (6) | [README](../README.md), [B1](entregable-1.md) | Evidencia histórica; verificar incógnito y otra máquina |
+| Observaciones 21/10 (6) | [B1 O-1/O-2](entregable-1.md) | Documentado |
+| Contrato prompt (5) | [contrato](../contrato-prompt.md) | Literal histórico incompleto, declarado |
+| Objetivo/base/meta (4) | [negocio](../negocio.md), sección 1 | Meta definida; medición pendiente |
+| Registro (4) | [B1](../prompts/B1.md)–[B4](../prompts/B4.md) | B4 complementado 1/12 |
 
-El pipeline debe ejecutar estos comandos con checkout del **commit evaluado** en main y el de la rama V3. Los modelos y sus parámetros no deben modificarse para cumplir requisitos de accesibilidad.
+### B2 (25 puntos)
 
-**Importante:** el checklist colaborativo `checklist_entrega4.json` contiene también tareas de SAS / modelo / conclusiones que requieren evidencia del equipo. **No declarar completado el Entregable 4 global basándose solo en los cambios de accesibilidad.**
+| Criterio | Evidencia | Estado |
+|---|---|---|
+| Tres cambios (5) | [investigación](../investigacion/claude.md), [B2](entregable-2.md) | Documentado |
+| Investigación tres preguntas (2.5) | [investigación](../investigacion/claude.md) | Evidencia existente |
+| Tipos (3.75) | [verificador](../scripts/verificar_contrato.py), [CI](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735326) | Prueba verde; visualización V3 por verificar |
+| Contrato (3.75) | [datos](../contrato-datos.md) | Evidencia existente |
+| Bloqueo (3) | [corrida roja](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/43777208621) | Evidencia histórica |
+| Tabla (2) | [test integración](../tests/test_integracion_contrato.py), [app V3](../app_v3.py) | Test histórico revisa app.py/vistas; cobertura V3 no demostrada completa |
+| Compromiso individual (3) | [avance](../avance/A01664722.md) | Un registro; cada integrante acredita el suyo |
+| Idea individual (2) | [ideas](../ideas/) | Seis archivos |
+
+### B3 (25 puntos)
+
+| Criterio | Evidencia | Estado |
+|---|---|---|
+| Preguntas (5) | [24 gráficas](graficas.md), [test](../tests/test_b3_rubric.py) | Acreditado |
+| WCAG (4) | [verde](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735432), [roja](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/45742168741) | Verde final; roja histórica verificar causa específica, no asumir fallo cromático |
+| Jerarquía (4) | [user persona](../investigacion/1-user-persona.md), [anexo](b4-accesibilidad-historica.md) | Investigación 1 específica del curso no acreditada |
+| Paleta inclusiva (3) | [SVG](evidencia-daltonismo.svg), [script](../scripts/check_cvd_b3.py) | 18/18, mínimo 8.51:1, reconocido |
+| Vacío (3) | [test](../tests/test_b3_rubric.py), [app](../app_v3.py) | Acreditado |
+| Controles y conteo (3) | [B3](entregable-3.md) | Acreditado |
+| Acceso (2) | [matriz](../acceso.md), [aislamiento](../tests/test_analyst_isolation.py) | Demostrativo, no autenticación real |
+| Prompts/investigación (1) | [B3](../prompts/B3.md), [investigación](../investigacion/B3.md) | Evidencia existente |
+
+### B4 (25 puntos)
+
+| Criterio | Evidencia | Estado |
+|---|---|---|
+| Dos familias (6) | Secciones 1–2, [CSV](pipeline-historico.csv) | CI medido; producto y deploy efectivo pendientes |
+| Seis binarios juntos (5) | Cuatro corridas del SHA histórico anteriores | CI verde; no se declara completo por falta de validación conjunta de versión publicada y criterios pendientes |
+| Design thinking (5) | Sección 3 | Reconstrucción trazable; PDF/mockups originales por adjuntar si disponibles |
+| Documentación viva (3) | Sección 6 | Workflow preparado; publicación requiere activar Pages |
+| Análisis prompts (3) | Sección 4 y [B4](../prompts/B4.md) | Complementado 1/12 |
+| Presentación/defensa (3) | Canvas y retroalimentación docente | Profesor informó 3/3 |
+
+[Historial de commits](https://github.com/a01664722-ai/autocredit_advisor-2/commits/main/) conserva autorías reales; no se generan contribuciones a nombre de otros integrantes. La nota de cierre anterior sigue disponible como [anexo histórico](b4-accesibilidad-historica.md).
+
+## 6. Documentación viva publicada
+
+URL prevista: https://a01664722-ai.github.io/autocredit_advisor-2/
+
+El workflow [documentación Pages](../.github/workflows/documentacion-b4.yml) genera un sitio a partir de una lista explícita de documentos versionados y publica el artefacto mediante GitHub Actions. No expone bases, secretos ni bitácoras operativas. Activación por administrador: Settings → Pages → Build and deployment → Source: GitHub Actions; después Actions → Documentación viva B4 → Run workflow → main. Confirmar corrida verde y URL pública antes de afirmar que quedó publicada.
+
+Estado al cierre 30/11: Pages no publicado. Estado de esta revisión: configuración de workflow preparada; la activación administrativa y verificación HTTP no están acreditadas todavía. No se altera la URL Streamlit ni el producto.
+
