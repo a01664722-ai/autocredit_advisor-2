@@ -1,0 +1,33 @@
+name: B4 - Navegador real en sistema claro
+on:
+  push:
+    branches: [main, v3-integracion-xgboost-12v]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser_theme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar proyecto y navegador
+        run: |
+          python -m pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Verificar interfaz real sin depender del tema del sistema
+        run: |
+          streamlit run app_v3.py --server.headless=true --server.port=8501 > /tmp/autocredit-b4.log 2>&1 &
+          python scripts/check_theme_browser_b4.py
+      - name: Conservar capturas de acceso y bandeja
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-tema-oscuro-b4
+          path: browser-evidence-b4/
+      - name: Log de Streamlit
+        if: failure()
+        run: cat /tmp/autocredit-b4.log || true
