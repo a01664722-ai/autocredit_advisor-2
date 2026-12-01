@@ -42,10 +42,51 @@ def test_options_keep_labels_while_profiles_change():
     profile_state.demo_sign_out(state)
     assert "ac_visual_theme" in state and state["ac_cvd_mode"] is True
     assert "_demo_login_profile" not in state
-    assert theme.decision_label("Rechazar")=="✕ Rechazar"
-    assert theme.decision_label("Condicionar")=="◇ Condicionar"
-    assert theme.decision_label("Aceptar")=="✓ Aceptar"
-    assert theme.decision_label("Otro")=="Otro"
+    for label, decorated in theme.SIGNS.items():
+        assert theme.decision_label(label, False) == label
+        assert theme.decision_label(label, True) == decorated
+    for label, decorated in {"Alto":"✕ Alto", "Medio":"◇ Medio", "Bajo":"✓ Bajo"}.items():
+        assert theme.risk_label(label, False) == label
+        assert theme.risk_label(label, True) == decorated
+    assert theme.decision_label("Otro", True) == "Otro"
+
+
+def test_traffic_light_every_screen(monkeypatch):
+    from src import kpi_views, manager_overview, support_views
+    from src.monthly_kpis import KPI_MAP
+    for cvd in (False, True, False):
+        monkeypatch.setattr(theme, "visual_preferences", lambda: ("Oscuro", cvd))
+        assert theme.decision_label("Aceptar") == ("✓ Aceptar" if cvd else "Aceptar")
+        assert theme.risk_label("Alto") == ("✕ Alto" if cvd else "Alto")
+        for value, index, symbol in ((100,0,"✓"),(75,1,"◇"),(10,2,"✕")):
+            card = kpi_views._metric_card(KPI_MAP["Decisiones mensuales"],value,100)
+            assert (symbol in card) == cvd
+            if cvd:
+                assert theme.CVD_DARK[index] in card
+        for tone, index, symbol in (("green",0,"✓"),("amber",1,"◇"),("red",2,"✕")):
+            card = manager_overview._kcard("Meta","1","Detalle",tone=tone)
+            assert (symbol in card) == cvd
+            if cvd: assert theme.CVD_DARK[index] in card
+        for tone, index, symbol in (("good",0,"✓"),("attention",1,"◇"),("critical",2,"✕")):
+            card = support_views._card("Estado","1","Detalle",tone=tone)
+            assert (symbol in card) == cvd
+            if cvd: assert theme.CVD_DARK[index] in card
+
+
+def test_cvd_graph_keeps_categories_and_analyst_identity(monkeypatch):
+    from src.analyst_palette import ANALYST_COLORS
+    monkeypatch.setattr(theme,"visual_preferences",lambda:("Oscuro",True))
+    fig = go.Figure(go.Bar(x=[1,2,3],marker_color=["#52d88f","#e6bf66","#e56a72"]))
+    theme.accessible_plotly(fig)
+    assert tuple(fig.data[0].marker.color) == theme.CVD_DARK
+    assert tuple(fig.data[0].marker.pattern.shape) == ("","/","x")
+    fig = go.Figure(go.Pie(labels=["Rechazar","Aceptar","Condicionar"],values=[1,2,3]))
+    theme.accessible_plotly(fig)
+    assert tuple(fig.data[0].marker.colors) == (theme.CVD_DARK[2],theme.CVD_DARK[0],theme.CVD_DARK[1])
+    fig = go.Figure(go.Bar(x=[1],marker_color=ANALYST_COLORS["A-022"]))
+    theme.accessible_plotly(fig)
+    assert fig.data[0].marker.color == ANALYST_COLORS["A-022"]
+
 
 
 def test_plotly_visible_shapes_with_cvd(monkeypatch):

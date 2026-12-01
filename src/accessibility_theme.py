@@ -13,8 +13,40 @@ CVD_DARK = ("#74D5FF", "#FFD166", "#F7A3CF")
 NORMAL_DARK = ("#82eac0", "#f4ce82", "#fb9fa7")
 
 # La paleta accesible es suplementaria. SIEMPRE hay etiquetas o simbolos.
-def decision_label(value: str) -> str:
-    return SIGNS.get(str(value), str(value))
+def cvd_enabled() -> bool:
+    return visual_preferences()[1]
+
+
+_STATUS_INDEX = {
+    "met": 0, "green": 0, "good": 0, "ok": 0, "Bajo": 0, "Aceptar": 0,
+    "mid": 1, "amber": 1, "attention": 1, "warn": 1, "Medio": 1, "Condicionar": 1,
+    "low": 2, "red": 2, "critical": 2, "alert": 2, "bad": 2, "Alto": 2, "Rechazar": 2,
+}
+_STATUS_SYMBOLS = ("✓", "◇", "✕")
+_STATUS_BG = ("rgba(35,104,158,.18)", "rgba(181,133,35,.16)", "rgba(178,78,132,.18)")
+
+
+def status_color(status: str, original: str, cvd: bool | None = None) -> str:
+    index = _STATUS_INDEX.get(status)
+    return CVD_DARK[index] if (cvd_enabled() if cvd is None else cvd) and index is not None else original
+
+
+def status_background(status: str, original: str, cvd: bool | None = None) -> str:
+    index = _STATUS_INDEX.get(status)
+    return _STATUS_BG[index] if (cvd_enabled() if cvd is None else cvd) and index is not None else original
+
+
+def status_label(label: str, status: str, cvd: bool | None = None) -> str:
+    index = _STATUS_INDEX.get(status)
+    return f"{_STATUS_SYMBOLS[index]} {label}" if (cvd_enabled() if cvd is None else cvd) and index is not None else label
+
+
+def decision_label(value: str, cvd: bool | None = None) -> str:
+    return status_label(str(value), str(value), cvd)
+
+
+def risk_label(value: str, cvd: bool | None = None) -> str:
+    return status_label(str(value), str(value), cvd)
 
 
 def visual_preferences(session=None) -> tuple[str, bool]:
@@ -192,10 +224,10 @@ div[data-baseweb="popover"] [role="menuitem"]:hover {
 # Daltonismo: azul, amarillo y rosa se mantienen distinguibles por simbolos,
 # etiquetas y patrones, no solamente por su matiz.
 _CVD_CSS = r"""
-.ac-p1-kpi.low,.ac-month-card[style*="106,48"],.ac-mgr-kpi[style*="98,41"]{
+.ac-p1-kpi.low,.ac-p2-card.alert,.ac-month-card[data-status="low"],.ac-mgr-kpi[data-status="red"],.ac-support-card[data-status="critical"]{
     border-style:dashed!important}
-.ac-p1-kpi.mid,.ac-p2-card.warn{border-style:double!important;border-width:3px!important}
-.ac-p1-kpi.met,.ac-p2-card.ok{border-style:solid!important;border-width:2px!important}
+.ac-p1-kpi.mid,.ac-p2-card.warn,.ac-month-card[data-status="mid"],.ac-mgr-kpi[data-status="amber"],.ac-support-card[data-status="attention"]{border-style:double!important;border-width:3px!important}
+.ac-p1-kpi.met,.ac-p2-card.ok,.ac-month-card[data-status="met"],.ac-mgr-kpi[data-status="green"],.ac-support-card[data-status="good"]{border-style:solid!important;border-width:2px!important}
 .ac-p2-chip.r-high::before,.chip.bad::before{content:"✕ ";font-weight:900}
 .ac-p2-chip.r-mid::before,.chip.warn::before{content:"◇ ";font-weight:900}
 .ac-p2-chip.r-low::before,.chip.good::before{content:"✓ ";font-weight:900}
@@ -205,6 +237,22 @@ _CVD_DARK = r"""
 .ac-p1-kpi.met .number,.ac-p2-card.ok .value,.chip.good,.ac-p2-chip.r-low,.good{color:#74D5FF!important}
 .ac-p1-kpi.mid .number,.ac-p2-card.warn .value,.chip.warn,.ac-p2-chip.r-mid,.warn{color:#FFD166!important}
 .ac-p1-kpi.low .number,.ac-p2-card.alert .value,.chip.bad,.ac-p2-chip.r-high,.bad{color:#F7A3CF!important}
+.ac-p1-kpi.met,.ac-p2-card.ok {border-color:#74D5FF!important;background:linear-gradient(140deg,rgba(35,104,158,.22),rgba(18,25,23,.74) 75%)!important}
+.ac-p1-kpi.mid,.ac-p2-card.warn {border-color:#FFD166!important;background:linear-gradient(140deg,rgba(181,133,35,.16),rgba(18,25,23,.74) 75%)!important}
+.ac-p1-kpi.low,.ac-p2-card.alert {border-color:#F7A3CF!important;background:linear-gradient(140deg,rgba(178,78,132,.20),rgba(18,25,23,.74) 75%)!important}
+.ac-p1-kpi.met:before,.ac-p2-card.ok:before{background:linear-gradient(90deg,#74D5FF,transparent)!important}
+.ac-p1-kpi.mid:before,.ac-p2-card.warn:before{background:linear-gradient(90deg,#FFD166,transparent)!important}
+.ac-p1-kpi.low:before,.ac-p2-card.alert:before{background:linear-gradient(90deg,#F7A3CF,transparent)!important}
+.ac-month-card[data-status="met"],.ac-mgr-kpi[data-status="green"],.ac-support-card[data-status="good"]{border-color:#74D5FF!important}
+.ac-month-card[data-status="mid"],.ac-mgr-kpi[data-status="amber"],.ac-support-card[data-status="attention"]{border-color:#FFD166!important}
+.ac-month-card[data-status="low"],.ac-mgr-kpi[data-status="red"],.ac-support-card[data-status="critical"]{border-color:#F7A3CF!important}
+.ac-p2-banner.ok,.chip.good,.ac-p2-chip.r-low {color:#74D5FF!important;background:rgba(35,104,158,.18)!important;border-color:#74D5FF!important}
+.ac-p2-banner.warn,.chip.warn,.ac-p2-chip.r-mid {color:#FFD166!important;background:rgba(181,133,35,.16)!important;border-color:#FFD166!important}
+.ac-p2-banner.danger,.chip.bad,.ac-p2-chip.r-high,.ac-mail-tag.important {color:#F7A3CF!important;background:rgba(178,78,132,.18)!important;border-color:#F7A3CF!important}
+.ac-mail-tag:not(.important){color:#74D5FF!important;background:rgba(35,104,158,.18)!important;border-color:#74D5FF!important}
+.ac-support-card[data-status="good"]{background:linear-gradient(140deg,rgba(35,104,158,.18),rgba(18,25,23,.74))!important}
+.ac-support-card[data-status="attention"]{background:linear-gradient(140deg,rgba(181,133,35,.16),rgba(18,25,23,.74))!important}
+.ac-support-card[data-status="critical"]{background:linear-gradient(140deg,rgba(178,78,132,.18),rgba(18,25,23,.74))!important}
 """
 def theme_css(theme: str, cvd: bool, *, native_dark: bool = True) -> str:
     if theme != "Oscuro":
@@ -238,24 +286,85 @@ def accessible_plotly(fig: go.Figure) -> go.Figure:
     fig.update_yaxes(tickfont=dict(color=fg),title_font=dict(color=fg),
                      gridcolor=grid,automargin=True)
     if cvd:
-        colors=CVD_DARK
+        import colorsys
+        from src.analyst_palette import ANALYST_COLORS, GOAL_COLOR
+        protected = {str(v).upper() for v in (*ANALYST_COLORS.values(), GOAL_COLOR)}
+
+        def semantic_index(color):
+            if not isinstance(color, str) or not color.startswith("#") or len(color) != 7:
+                return None
+            if color.upper() in protected:
+                return None
+            try:
+                red, green, blue = (int(color[i:i+2],16)/255 for i in (1,3,5))
+            except ValueError:
+                return None
+            hue, saturation, _ = colorsys.rgb_to_hsv(red, green, blue)
+            if saturation < .17:
+                return None
+            if .18 <= hue <= .49: return 0
+            if .045 < hue < .18: return 1
+            if hue <= .045 or hue >= .88: return 2
+            return None
+
+        def map_color(color, fallback=None):
+            i = semantic_index(color)
+            return CVD_DARK[i] if i is not None else (fallback if color is None else color)
+
+        def by_name(name):
+            name = str(name or "").lower().strip()
+            if name in ("aceptar", "bajo", "resuelto", "resueltos"): return 0
+            if name in ("condicionar", "medio", "en revisión"): return 1
+            if name in ("rechazar", "alto", "abierto", "abiertos"): return 2
+            return None
+
+        def index_for(color, name, fallback):
+            named = by_name(name)
+            detected = semantic_index(color)
+            return named if named is not None else detected if detected is not None else fallback
+
         for idx, trace in enumerate(fig.data):
-            color=colors[idx % len(colors)]
+            fallback = idx % 3
             if isinstance(trace, go.Bar):
-                trace.marker.color=color
-                trace.marker.pattern.shape=("", "/", "x")[idx % len(colors)]
-                trace.marker.line.width=1.2
-                trace.marker.line.color=fg
+                original = trace.marker.color
+                if original is not None and not isinstance(original, str) and hasattr(original, "__iter__"):
+                    arr = list(original)
+                    trace.marker.color = [map_color(v) for v in arr]
+                    trace.marker.pattern.shape = [("", "/", "x")[index_for(v, None, fallback)] for v in arr]
+                else:
+                    i = index_for(original, trace.name, fallback)
+                    trace.marker.color = CVD_DARK[i] if by_name(trace.name) is not None else map_color(original,CVD_DARK[i])
+                    trace.marker.pattern.shape = ("", "/", "x")[i]
+                trace.marker.line.width = 1.2
+                trace.marker.line.color = fg
             elif isinstance(trace, go.Scatter):
+                original = trace.line.color or (trace.marker.color if isinstance(trace.marker.color,str) else None)
+                i = index_for(original,trace.name,fallback)
+                color = CVD_DARK[i] if by_name(trace.name) is not None else map_color(original,CVD_DARK[i])
                 if trace.mode and "markers" in trace.mode:
-                    trace.marker.color=color
-                    trace.marker.symbol=("circle", "square", "diamond")[idx % len(colors)]
+                    trace.marker.color = color
+                    trace.marker.symbol = ("circle", "square", "diamond")[i]
                 if trace.mode is None or "lines" in trace.mode:
-                    trace.line.color=color
-                    trace.line.dash=("solid", "dash", "dot")[idx % len(colors)]
+                    trace.line.color = color
+                    trace.line.dash = ("solid", "dash", "dot")[i]
             elif isinstance(trace, go.Pie):
-                trace.marker.colors=list(colors)
+                labels = list(trace.labels) if trace.labels is not None else []
+                old = list(trace.marker.colors) if trace.marker.colors is not None else [None]*len(labels)
+                trace.marker.colors = [CVD_DARK[by_name(label)] if by_name(label) is not None else map_color(old[j] if j<len(old) else None,CVD_DARK[j%3]) for j,label in enumerate(labels)]
                 trace.textinfo="label+percent"
+            elif isinstance(trace, go.Indicator) and trace.gauge:
+                trace.gauge.bar.color = map_color(trace.gauge.bar.color)
+                for j, step in enumerate(trace.gauge.steps or ()):
+                    step.color = ("#173949","#493a1e","#482a3e")[j%3]
+            elif isinstance(trace, go.Histogram):
+                trace.marker.color = map_color(trace.marker.color)
+            elif isinstance(trace, go.Heatmap):
+                trace.colorscale = "Blues"
+        for shape in fig.layout.shapes or ():
+            if shape.line and shape.line.color:
+                shape.line.color = map_color(shape.line.color)
+            if shape.fillcolor:
+                shape.fillcolor = map_color(shape.fillcolor)
     return fig
 
 

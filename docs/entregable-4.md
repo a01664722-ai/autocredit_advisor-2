@@ -21,7 +21,7 @@ No se modifica ningún cálculo, dato, umbral, permiso ni gráfica.
 
 **Accesibilidad:** el interruptor «Modo daltónico · símbolos y paleta» aparece
 en acceso y barra lateral. Mantiene el fondo oscuro y cambia la codificación
-de riesgo a azul/ámbar/rosa, conserva símbolos ✓/◇/✕ y añade patrones/trazos.
+de riesgo a azul/ámbar/rosa y añade símbolos ✓/◇/✕ y patrones/trazos solo al activarse. En normal las etiquetas permanecen sin símbolos. La paleta semántica se aplica a KPIs, progreso, riesgo y estados en Bandeja, Ficha, Mis indicadores, Gerencia y Soporte; las gráficas conservan la identidad de analistas.
 La leyenda de la bandeja cambia con el modo seleccionado. El script
 `scripts/check_cvd_b3.py` verifica **las dos paletas oscuras realmente
 disponibles**, con visión habitual, protanopía y deuteranopía (18 pares).

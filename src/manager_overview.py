@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from src.accessibility_theme import render_accessible_chart
+from src.accessibility_theme import render_accessible_chart, status_color, status_background, status_label
 
 from src import store
 from src.kpi_views import ANALYSTS
@@ -58,12 +58,14 @@ ANALYST_IDS={aid:person for person,aid,_ in ANALYSTS}
 
 def _kcard(label,value,detail,tone="green",p=None):
     fg,bg=PALETTES[tone]
+    fg,bg=status_color(tone,fg),status_background(tone,bg)
     bar="" if p is None else f'<div class="ac-mgr-track"><div style="width:{min(max(p,0),1)*100:.1f}%"></div></div>'
-    status=("" if p is None else
-            " · ✓ Meta lograda" if p>=1 else
-            " · ◇ En progreso" if p>=.5 else
-            " · ✕ Por debajo del 50% de la meta")
-    return (f'<div class="ac-mgr-kpi" style="--tone:{fg};--panel:{bg}">'
+    status = "" if p is None else " · " + status_label(
+        "Meta lograda" if p>=1 else "En progreso" if p>=.5 else "Por debajo del 50% de la meta",
+        "met" if p>=1 else "mid" if p>=.5 else "low")
+    if p is None and tone != "neutral":
+        status = " · " + status_label({"green":"En orden","amber":"Atención","red":"Alerta"}[tone],tone)
+    return (f'<div class="ac-mgr-kpi" data-status="{tone}" style="--tone:{fg};--panel:{bg}">'
             f'<div class="ac-mgr-label">{html.escape(label)}</div>'
             f'<div class="ac-mgr-val">{html.escape(str(value))}</div>'
             f'<div class="ac-mgr-desc">{html.escape(detail+status)}</div>{bar}</div>')

@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from src.accessibility_theme import render_accessible_chart
+from src.accessibility_theme import render_accessible_chart, status_color, status_label
 from sklearn.calibration import calibration_curve
 from sklearn.metrics import precision_recall_curve
 
@@ -58,12 +58,14 @@ STYLE = """
 def _card(label,value,detail,tone="default",progress=None):
     colors={"default":"#DDE7DF","good":"#6BE0A9",
             "attention":"#F2C675","critical":"#F49CAA"}
-    fg=colors.get(tone,colors["default"])
+    fg=status_color(tone,colors.get(tone,colors["default"]))
+    if tone != "default":
+        detail = status_label({"good":"En orden","attention":"Atención","critical":"Alerta"}[tone],tone) + " · " + str(detail)
     bar="" if progress is None else (
         '<div class="ac-support-track"><span style="width:'
         + f'{max(0,min(1,progress))*100:.1f}%"></span></div>')
     return (
-        f'<div class="ac-support-card" style="--tone:{fg}">'
+        f'<div class="ac-support-card" data-status="{tone}" style="--tone:{fg}">'
         f'<div class="name">{html.escape(str(label))}</div>'
         f'<div class="value">{html.escape(str(value))}</div>'
         f'<div class="detail">{html.escape(str(detail))}</div>'
