@@ -26,7 +26,7 @@ from src.dti_views import render_analyst_dti_sidebar
 from src.support_views import render_support_home, render_support_validation, REPOSITORY_URL
 from src.ops_monitor import begin_session, touch_session, end_session
 from src.accessibility_theme import (
-    preference_controls, show_theme, visual_preferences, decision_label,
+    preference_controls, show_theme, visual_preferences, decision_label, risk_label, status_label, status_color, cvd_enabled,
     CVD_DARK, NORMAL_DARK, render_accessible_chart,
 )
 
@@ -369,9 +369,9 @@ if page == 'Bandeja':
     semaforo_alto = level(casos_alto, meta_alto)
     estado_kpi = {"met":"Meta lograda", "mid":"En progreso",
                   "low":"Por debajo de 50% de la meta", "na":"Sin base evaluable"}
-    texto_prioridad = estado_kpi[semaforo_prioridad]
-    texto_alto = estado_kpi[semaforo_alto]
-    texto_mes = estado_kpi[semaforo_mes]
+    texto_prioridad = status_label(estado_kpi[semaforo_prioridad],semaforo_prioridad)
+    texto_alto = status_label(estado_kpi[semaforo_alto],semaforo_alto)
+    texto_mes = status_label(estado_kpi[semaforo_mes],semaforo_mes)
     detalle_riesgo = (f"{casos_alto:,} de {decisiones_mes:,} atendidas con riesgo alto · "
                       "meta porcentual editable por gerencia"
                       if decisiones_mes else
@@ -545,7 +545,7 @@ if page == 'Bandeja':
                 'Condicionar':(NORMAL_DARK[1],'rgba(165,111,22,.14)'),
                 'Rechazar':(NORMAL_DARK[2],'rgba(169,45,66,.15)'),
             }
-        # La columna visible agrega ✓/◇/✕; la decision real conserva
+        # La columna visible agrega ✓/◇/✕ solo en CVD; la decision real conserva
         # su valor original en vista/SQLite.
         decision=str(fila['Sugerencia']).split(' ',1)[-1]
         fg,bg=colores[decision]
@@ -567,11 +567,13 @@ if page == 'Bandeja':
         if cvd_active else
         "<strong>Rojo</strong> = rechazar, <strong>ámbar</strong> = condicionar, <strong>verde</strong> = aceptar."
     )
+    label_legend = ("✓ Aceptar, ◇ Condicionar, ✕ Rechazar" if cvd_active else
+                    "Aceptar, Condicionar, Rechazar")
     st.markdown(f'''<div class="ac-p1-legend"><strong>Decisión rápida:</strong>
       elige una opción en la segunda columna. Si coincide con la recomendación se guarda
       sin abrir otra pantalla. Si difiere, se abrirá la ficha con confirmación, motivo
       obligatorio y aviso a gerencia. {color_legend}
-      <strong>✓ Aceptar, ◇ Condicionar, ✕ Rechazar</strong> son señales independientes
+      <strong>{label_legend}</strong> son etiquetas independientes
       del color; la PD Logit es solo una referencia.</div>''', unsafe_allow_html=True)
 
     editada = st.data_editor(
@@ -782,7 +784,7 @@ elif page=='Ficha de solicitud':
 
     dti_nivel = _nivel_relativo(float(r.DEBT_TO_INCOME), M.train.DEBT_TO_INCOME)
     riesgo_nivel = 'Alto' if r.SUGERENCIA == 'Rechazar' else 'Medio' if r.SUGERENCIA == 'Condicionar' else 'Bajo'
-    riesgo_visible = {'Alto':'✕ Alto','Medio':'◇ Medio','Bajo':'✓ Bajo'}[riesgo_nivel]
+    riesgo_visible = risk_label(riesgo_nivel)
     sugerencia_visible = decision_label(r.SUGERENCIA)
     tone = _card_tone(r.SUGERENCIA)
 
@@ -821,7 +823,7 @@ elif page=='Ficha de solicitud':
       </div>
       <div class="ac-p2-card {'alert' if dti_nivel=='Alto' else 'warn' if dti_nivel=='Medio' else 'ok'}">
         <div class="label">Endeudamiento</div>
-        <div class="value">{dti_nivel}</div>
+        <div class="value">{risk_label(dti_nivel)}</div>
         <div class="sub">DTI {r.DEBT_TO_INCOME:.1%} vs. mediana TRAIN {M.train.DEBT_TO_INCOME.median():.1%}</div>
       </div>
     </div>
@@ -881,15 +883,15 @@ elif page=='Ficha de solicitud':
 
     b1, b2, b3, b4 = st.columns([1, 1, 1, .85], gap='small')
     with b1:
-        if st.button('Aceptar', icon=':material/check_circle:',
+        if st.button('Aceptar', icon=':material/check_circle:' if cvd_enabled() else None,
                      use_container_width=True, type='primary' if r.SUGERENCIA == 'Aceptar' else 'secondary'):
             ask_decision(r, 'Aceptar')
     with b2:
-        if st.button('Condicionar', icon=':material/rule:',
+        if st.button('Condicionar', icon=':material/rule:' if cvd_enabled() else None,
                      use_container_width=True, type='primary' if r.SUGERENCIA == 'Condicionar' else 'secondary'):
             ask_decision(r, 'Condicionar')
     with b3:
-        if st.button('Rechazar', icon=':material/block:',
+        if st.button('Rechazar', icon=':material/block:' if cvd_enabled() else None,
                      use_container_width=True, type='primary' if r.SUGERENCIA == 'Rechazar' else 'secondary'):
             ask_decision(r, 'Rechazar')
     with b4:

@@ -96,7 +96,8 @@ def markdown_table():
     rows=["| Tema | Estado / símbolo | Escenario | Tono RGB simulado | Contraste |",
           "|---|---|---|---|---:|"]
     for r in evaluate():
-        rows.append(f'| {r["tema"]} | {SIGNS[r["estado"]]} | {r["vista"]} | '
+        label = SIGNS[r["estado"]] if r["tema"] == "Oscuro daltónico" else r["estado"]
+        rows.append(f'| {r["tema"]} | {label} | {r["vista"]} | '
                     f'{r["simulado"]} | {r["contraste"]:.2f}:1 |')
     return "\n".join(rows)
 

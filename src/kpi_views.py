@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from src.accessibility_theme import render_accessible_chart
+from src.accessibility_theme import render_accessible_chart, status_color, status_background, status_label
 
 from src.monthly_kpis import KPI_SPECS, KPI_MAP, RISK_HEADLINES, RISK_MAP, monthly_summary, level, progress, fmt, fmt_risk
 from src import store
@@ -62,8 +62,9 @@ def _metric_card(spec, value, goal, note="", assigned=None):
     advance=progress(value,goal)
     progress_text="Sin base para calcular" if advance is None else f"{advance:.0%} de la meta"
     reached=0 if advance is None else min(advance,1.0)*100
-    color=COLOR[status]
-    bg=BG[status]
+    color=status_color(status,COLOR[status])
+    bg=status_background(status,BG[status])
+    state_text=status_label({'met':'Meta lograda','mid':'En progreso','low':'Por debajo del 50% de la meta','na':'Sin base evaluable'}[status],status)
     shown=(f"{int(value):,} / {int(goal):,}"
            if key=="Decisiones mensuales" else
            _fmt_priority(value) if key=="Prioridad riesgo alto" else fmt(key,value))
@@ -71,12 +72,12 @@ def _metric_card(spec, value, goal, note="", assigned=None):
     shown_label="Atendidas vs meta" if key=="Decisiones mensuales" else title
     shown_goal=(_fmt_priority(goal) if key=="Prioridad riesgo alto" else fmt(key,goal))
     return (
-        f'<div class="ac-month-card" style="--ac-color:{color};--ac-bg:{bg}">'
+        f'<div class="ac-month-card" data-status="{status}" style="--ac-color:{color};--ac-bg:{bg}">'
         f'<div class="label">{html.escape(shown_label)}</div>'
         f'<div class="reading">{html.escape(shown)}</div>'
         f'<div class="goal">{caption}{html.escape(shown_goal)}</div>'
         f'<div class="track"><div class="fill" style="width:{reached:.2f}%"></div></div>'
-        f'<div class="detail">{html.escape(progress_text if not note else note+" · "+progress_text)}</div>'
+        f'<div class="detail">{html.escape(state_text+" · "+(progress_text if not note else note+" · "+progress_text))}</div>'
         '</div>'
     )
 
@@ -95,7 +96,7 @@ def _risk_primary_card(spec, value, targets, assigned=None):
             spec = KPI_MAP[key]
         return _metric_card(spec, value, goal, assigned=assigned)
     return (
-        '<div class="ac-month-card" style="--ac-color:#56dca0;--ac-bg:rgba(38,49,43,.2)">'
+        f'<div class="ac-month-card" data-status="na" style="--ac-color:{status_color("good","#56dca0")};--ac-bg:rgba(38,49,43,.2)">'
         f'<div class="label">{html.escape(label)}</div>'
         f'<div class="reading">{html.escape(fmt_risk(key,value))}</div>'
         '<div class="goal">Indicador de riesgo · sin meta de volumen</div>'
