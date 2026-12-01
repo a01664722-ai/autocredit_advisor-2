@@ -123,7 +123,7 @@ Corte histórico: [commit](https://github.com/a01664722-ai/autocredit_advisor-2/
 
 ## 6. Documentación viva publicada
 
-URL prevista: https://a01664722-ai.github.io/autocredit_advisor-2/
+URL prevista: https://github.com/a01664722-ai/autocredit_advisor-2 
 
 El workflow [documentación Pages](../.github/workflows/documentacion-b4.yml) genera un sitio a partir de una lista explícita de documentos versionados y publica el artefacto mediante GitHub Actions. No expone bases, secretos ni bitácoras operativas. Activación por administrador: Settings → Pages → Build and deployment → Source: GitHub Actions; después Actions → Documentación viva B4 → Run workflow → main. Confirmar corrida verde y URL pública antes de afirmar que quedó publicada.
 
