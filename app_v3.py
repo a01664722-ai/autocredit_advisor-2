@@ -32,7 +32,7 @@ from src.accessibility_theme import (
 
 st.set_page_config(page_title='AutoCredit Advisor | Equipo 3', page_icon=':material/finance:', layout='wide')
 st.markdown('''<style>
-.block-container{max-width:1400px;padding-top:.75rem;padding-bottom:2.5rem}
+.block-container{max-width:1400px;padding-top:3rem;padding-bottom:2.5rem}
 h1{font-size:1.65rem!important;line-height:1.2!important} h2{font-size:1.3rem!important}
 [data-testid="stMetric"]{border:1px solid #313d36;border-radius:12px;padding:.65rem .9rem;background:#161b18}
 [data-testid="stMetricLabel"]{font-size:.83rem!important}
@@ -274,7 +274,7 @@ if page == 'Bandeja':
     st.markdown("""
     <style>
     .ac-p1-head {margin:.20rem 0 1.1rem 0}
-    .ac-p1-eyebrow {color:#87bda8;font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
+    .ac-p1-eyebrow {min-height:1rem;line-height:1rem;color:#87bda8;font-size:.78rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase}
     .ac-p1-title {color:#f1f7f3;font-size:1.85rem;font-weight:780;letter-spacing:-.045em;line-height:1.25;margin:.18rem 0 .3rem}
     .ac-p1-description {color:#abbab1;font-size:.89rem;line-height:1.55;max-width:1100px}
     .ac-p1-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:.65rem 0 1.1rem}
@@ -378,7 +378,7 @@ if page == 'Bandeja':
                       "Sin decisiones del mes: proporción no evaluable")
     st.markdown(f"""
     <div class="ac-p1-head">
-      <div class="ac-p1-eyebrow">AutoCredit Advisor · Operación crediticia</div>
+      <div class="ac-p1-eyebrow" aria-hidden="true">&nbsp;</div>
       <div class="ac-p1-title">P1 · Bandeja de solicitudes</div>
       <div class="ac-p1-description">{html.escape(name)} · {html.escape(analyst_id)} ·
       Préstamos originales de TEST, predichos por XGBoost (12 variables). La asignación a analistas es demostrativa.</div>
