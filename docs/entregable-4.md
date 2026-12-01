@@ -10,6 +10,37 @@
 - B2: [contrato de datos](../contrato-datos.md), [registro original](../prompts/B2.md), [evidencia](entregable-2.md), [investigación Anthropic](../investigacion/claude.md).
 - La versión antigua `app.py` y las vistas originales se preservan para trazabilidad. La interfaz final de presentación es `app_v3.py`; se debe validar su despliegue en Streamlit Cloud.
 
+## Cierre de presentación visual · 30 de noviembre
+
+**Criterio de fidelidad:** el modo **Oscuro** conserva los colores, gradientes y
+tarjetas neón auditados de la V3; **Claro** usa una hoja independiente. El
+problema detectado en la prueba visual era una discrepancia entre el selector de
+tema de la aplicación y la apariencia nativa de Streamlit: controles claros,
+rótulos oscuros sobre fondo oscuro y un encabezado de P1 parcialmente oculto.
+
+**Corrección de alcance mínimo:**
+
+- `src/accessibility_theme.py`: hoja **exclusiva de Oscuro** para los elementos
+  nativos (sidebar, botones, pestañas, radios, entradas, selects y menús
+  desplegables). No altera los estilos originales de tarjetas ni el modelo.
+- `app_v3.py`: amplía únicamente el margen de seguridad superior; elimina el
+  texto secundario `AutoCredit Advisor · Operación crediticia` manteniendo
+  su caja de espacio en blanco. Conserva el título `P1 · Bandeja de solicitudes`.
+- `tests/test_visual_modes_b4.py`: comprueba que Oscuro no hereda reglas
+  blancas de Claro, que las etiquetas mantienen contraste, que se conservan
+  señales no cromáticas para daltónicos, y que CI valida la rama main.
+
+**Trazabilidad:** [PR de reparación B4](https://github.com/a01664722-ai/autocredit_advisor-2/pull/13).
+La revisión de `git diff` debe mostrar únicamente estos archivos de la
+entrega 4; no hay cambios en `prompts/B1.md`, `prompts/B2.md`,
+`prompts/B3.md`, `investigacion/`, `ideas/`, `avance/`, los modelos,
+las bases, ni las gráficas o las reglas crediticias.
+
+**Nota de verificación:** las pruebas automáticas validan el contrato CSS y los
+tokens CVD; una comprobación visual manual con Oscuro, Claro y Modo daltónico
+en Streamlit Cloud sigue siendo necesaria antes de afirmar conformidad visual
+del renderizado completo.
+
 ## Revisión de observaciones de la Evidencia 3
 
 | Requisito del profesor | Implementación / evidencia | Estado verificable |
