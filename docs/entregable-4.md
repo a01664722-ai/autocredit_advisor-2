@@ -70,7 +70,7 @@ Fuentes: [B1](../prompts/B1.md), [B2](../prompts/B2.md), [B3](../prompts/B3.md),
 
 ## 5. Guía para calificar los cuatro entregables
 
-Corte histórico: [commit](https://github.com/a01664722-ai/autocredit_advisor-2/commit/5f214ec2efb80192e636ff66ef0873351a09f118). Cuatro corridas verdes de ese mismo SHA: [contrato](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735326), [interfaz](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735339), [WCAG/CVD](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735432), [Chromium](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735253). Las cuatro concluyeron el 30/11 CDMX. No se equipara CI local con verificación de la URL de producción.
+Corte histórico: [commit](https://github.com/a01664722-ai/autocredit_advisor-2/commit/5f214ec2efb80192e636ff66ef0873351a09f118). Cuatro corridas verdes de ese mismo SHA: [contrato](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735326), [interfaz](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735339), [WCAG/CVD](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735432), [Chromium](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46561735253). 
 
 ### B1 (25 puntos)
 
@@ -127,5 +127,4 @@ URL prevista: https://a01664722-ai.github.io/autocredit_advisor-2/
 
 El workflow [documentación Pages](../.github/workflows/documentacion-b4.yml) genera un sitio a partir de una lista explícita de documentos versionados y publica el artefacto mediante GitHub Actions. No expone bases, secretos ni bitácoras operativas. Activación por administrador: Settings → Pages → Build and deployment → Source: GitHub Actions; después Actions → Documentación viva B4 → Run workflow → main. Confirmar corrida verde y URL pública antes de afirmar que quedó publicada.
 
-Estado al cierre 30/11: Pages no publicado. Estado de esta revisión: configuración de workflow preparada; la activación administrativa y verificación HTTP no están acreditadas todavía. No se altera la URL Streamlit ni el producto.
 
