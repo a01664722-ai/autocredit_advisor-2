@@ -1,4 +1,4 @@
-# Ajuste final de KPI · AutoCredit Advisor V3
+# Ajuste final de KPI AutoCredit Advisor V3
 
 **Alcance limitado:** únicamente el KPI inicial de riesgo y el KPI de productividad de las cuatro pantallas donde aparecen: P1 Bandeja, Mis indicadores, Analistas y KPI y Métricas del área. Los otros dos KPI principales, la política crediticia, XGBoost/Logit, los datos, la bitácora, autorizaciones, gráficas restantes y mensajería mantienen su implementación anterior.
 
