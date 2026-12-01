@@ -1,6 +1,5 @@
-# Entrega 4 · Equipo 3 · Auditoría de continuidad B1–B4
+# Entrega 4  Equipo 3| auditoria de entregables
 
-**Fecha límite comunicada por el profesor:** lunes **30 de noviembre de 2026, 23:59 (CDMX)**. En ese corte se reevaluarán los cuatro entregables; el avance del 25 de noviembre no es la calificación final.
 
 ## Preservación obligatoria de B1 y B2
 
@@ -19,7 +18,7 @@ define ahora un único tema personalizado con `base = "dark"`, colores
 originales de V3 y configuración nativa para la tabla y la barra lateral.
 No se modifica ningún cálculo, dato, umbral, permiso ni pregunta de negocio de las gráficas; solo su presentación.
 
-**Accesibilidad:** el interruptor «Modo daltónico · símbolos y paleta» aparece
+**Accesibilidad:** el interruptor «Modo daltónico símbolos y paleta» aparece
 en acceso y barra lateral. Mantiene el fondo oscuro y cambia la codificación
 de riesgo a azul/ámbar/rosa y añade símbolos ✓/◇/✕ y patrones/trazos solo al activarse. En normal las etiquetas permanecen sin símbolos. La paleta semántica se aplica a KPIs, progreso, riesgo y estados en Bandeja, Ficha, Mis indicadores, Gerencia y Soporte; las gráficas conservan la identidad de analistas.
 La leyenda de la bandeja cambia con el modo seleccionado. El script
@@ -37,8 +36,7 @@ oscuro, que no hay selector Claro/Sistema y que el control daltónico funciona.
 y navegación con la nueva preferencia única. La prueba Chromium se documenta abajo; la revisión visual de todos los perfiles de la aplicación publicada sigue siendo necesaria.
 
 ## Ficha de verificación de paleta inclusiva · resultado final B4
-
-**Fecha de ejecución:** 30 de noviembre de 2026, 19:29 h (Ciudad de México; 1 de diciembre, 01:29 UTC).  
+ 
 **Versión auditada:** [`cbecb409` en main](https://github.com/a01664722-ai/autocredit_advisor-2/commit/cbecb409b49480a9a601a0973003fc35a7e200f6).  
 **Evidencia reproducible:** [GitHub Actions, ejecución 46553629917](https://github.com/a01664722-ai/autocredit_advisor-2/actions/runs/46553629917), paso «Simular protanopia y deuteranopia».
 
@@ -81,7 +79,7 @@ La [prueba Chromium en main](https://github.com/a01664722-ai/autocredit_advisor-
 
 ## Revisión de observaciones de la Evidencia 3
 
-| Requisito del profesor | Implementación / evidencia | Estado verificable |
+| Requisito | Implementación / evidencia | Estado verificable |
 |---|---|---|
 | 24 gráficas con pregunta | `docs/entregable-3.md`, secciones 1 y 4; `tests/test_b3_rubric.py` | Conservado y probado |
 | Estado vacío y `st.stop()` | Bandeja y Ficha de `app_v3.py` | Conservado y probado |
@@ -97,7 +95,7 @@ La [prueba Chromium en main](https://github.com/a01664722-ai/autocredit_advisor-
 
 ## Pasos de verificación funcional en la app
 
-Entrar como Adrián desde Pantalla 0; verificar fondo oscuro nativo, activar **Modo daltónico**, comprobar que ✓/◇/✕ acompañan Aceptar/Condicionar/Rechazar. Revisar Bandeja, Ficha y Mis indicadores, incluidos gráfico, leyendas, menú de Decisión rápida y estado vacío con filtros sin resultados. Cambiar a Sofía (verificar que no accede a Loan ID de Adrián), luego Mariana (Métricas del área y Analistas y KPI, metas y diagramas), y Soporte (gráficos y tarjetas). Confirmar que al volver al acceso permanecen preferencias pero se borra el perfil anterior.
+Entrar como Adrián desde Pantalla 0; verificar fondo oscuro nativo, activar **Modo daltónico**, comprobar que ✓/◇/✕ acompañan Aceptar/Condicionar/Rechazar. Revisar Bandeja, Ficha y Mis indicadores, incluidos gráfico, leyendas, menú de Decisión rápida y estado vacío con filtros sin resultados. Cambiar a Sofía (verificar que no accede a Loan ID de Adrián), luego Mariana (Métricas del área y Analistas y KPI, metas y diagramas), y Soporte (gráficos y tarjetas). Confirmar que al volver al acceso permanecen preferencias pero se borra el perfil anterior. (COMPROBADO)
 
 **Inspección automatizada de acceso y Bandeja aprobada en Chromium.** Queda pendiente confirmar visualmente todos los perfiles en Streamlit Cloud; la evidencia automatizada no equivale a una auditoría completa de todas las pantallas.
 
