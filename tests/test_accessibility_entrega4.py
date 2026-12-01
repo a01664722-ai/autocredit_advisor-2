@@ -21,28 +21,20 @@ def test_cvd_six_palette_modes_all_pass_under_both_deficiencies():
         assert decorated.split(" ",1)[0] in ("✓","◇","✕")
 
 
-def test_theme_is_explicit_and_respects_mode_switch():
-    assert theme.visual_preferences({})==("Oscuro",False)
-    assert theme.visual_preferences({"ac_visual_theme":"Claro","ac_cvd_mode":True})==("Claro",True)
-    assert theme.visual_preferences({"ac_visual_theme":"INVALIDO"})==("Oscuro",False)
-    light=theme.theme_css("Claro",True)
-    dark=theme.theme_css("Oscuro",True)
-    assert "#f6f8f7" in light and "#15251e" in light
-    assert "#0f1110" in dark
-    assert "#005A8C" in light and "#74D5FF" in dark
-    assert ".ac-p1-kpi" in light and ".ac-p2-card" in light
-    assert ".ac-mgr-kpi" in light and ".ac-support-card" in light
-    assert ".ac-mail-metric" in light and ".ac-audit-card" in light
-    assert ".ac0-cardtitle" in light
+def test_theme_is_dark_even_with_legacy_session():
+    assert theme.visual_preferences({}) == ("Oscuro", False)
+    for old in ("Claro", "Sistema", "Oscuro", "INVALIDO"):
+        assert theme.visual_preferences({"ac_visual_theme": old, "ac_cvd_mode": True}) == ("Oscuro", True)
+    assert "#74D5FF" in theme.theme_css("Oscuro", True)
+    assert "#74D5FF" not in theme.theme_css("Oscuro", False)
     with pytest.raises(ValueError):
-        theme.theme_css("sepia",False)
+        theme.theme_css("Claro", False)
 
 
-def test_system_theme_follows_native_streamlit_menu(monkeypatch):
+def test_native_dark_theme_ignores_os_light_preference(monkeypatch):
     monkeypatch.setattr(theme.st, "context", SimpleNamespace(theme=SimpleNamespace(type="light")))
-    assert theme.visual_preferences({"ac_visual_theme":"Sistema"})==("Claro",False)
-    monkeypatch.setattr(theme.st, "context", SimpleNamespace(theme=SimpleNamespace(type="dark")))
-    assert theme.visual_preferences({"ac_visual_theme":"Sistema"})==("Oscuro",False)
+    assert theme.visual_preferences({"ac_visual_theme":"Sistema"}) == ("Oscuro", False)
+    assert "#0f1110" in theme.theme_css("Oscuro", False, native_dark=False)
 
 
 def test_options_keep_labels_while_profiles_change():
@@ -57,13 +49,13 @@ def test_options_keep_labels_while_profiles_change():
 
 
 def test_plotly_visible_shapes_with_cvd(monkeypatch):
-    monkeypatch.setattr(theme,"visual_preferences",lambda:("Claro",True))
+    monkeypatch.setattr(theme,"visual_preferences",lambda:("Oscuro",True))
     fig=go.Figure()
     fig.add_trace(go.Bar(x=["alto"],y=[10],name="Aceptar"))
     fig.add_trace(go.Bar(x=["alto"],y=[7],name="Condicionar"))
     fig.add_trace(go.Scatter(x=[1,2],y=[1,2],name="Rechazar",mode="lines+markers"))
     theme.accessible_plotly(fig)
-    assert fig.layout.font.color=="#17291e"
+    assert fig.layout.font.color=="#e5eee8"
     assert fig.data[1].marker.pattern.shape=="/"
     assert fig.data[2].marker.symbol=="diamond"
     assert fig.data[2].line.dash=="dot"

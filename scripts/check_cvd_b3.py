@@ -8,7 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 
-from src.accessibility_theme import CVD_DARK, CVD_LIGHT, SIGNS
+from src.accessibility_theme import CVD_DARK, NORMAL_DARK, SIGNS
 
 MATRICES = {
     "protanopia": (
@@ -22,8 +22,8 @@ MATRICES = {
         (-0.011820, 0.042940, 0.968881),
     ),
 }
-SURFACES = {"Oscuro": "#0f1110", "Claro": "#ffffff"}
-PALETTES = {"Oscuro": CVD_DARK, "Claro": CVD_LIGHT}
+SURFACES = {"Oscuro original": "#0f1110", "Oscuro daltónico": "#0f1110"}
+PALETTES = {"Oscuro original": NORMAL_DARK, "Oscuro daltónico": CVD_DARK}
 LABELS = ("Aceptar", "Condicionar", "Rechazar")
 MINIMUM = 4.5
 
@@ -69,7 +69,7 @@ def evaluate():
                 results.append({
                     "tema":theme, "estado":label, "vista":scenario,
                     "original":color, "simulado":visible,
-                    "contraste":round(contrast(visible,background),2),
+                    "contraste":round(contrast(visible, simulated(background,matrix) if matrix is not None else background),2),
                 })
     return results
 
@@ -107,5 +107,5 @@ if __name__=="__main__":
     if problems:
         for p in problems:print("FAIL:",p,file=sys.stderr)
         sys.exit(1)
-    print(f"PASS: {len(evaluate())} pares verificables (2 temas x 3 estados x 3 escenarios) >=4.5:1")
+    print(f"PASS: {len(evaluate())} pares verificables (2 paletas oscuras x 3 estados x 3 escenarios) >=4.5:1")
     print("Las formas ✓, ◇, ✕ y etiquetas textuales evitan depender solo del color.")
